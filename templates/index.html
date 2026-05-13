@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cortaí - Cadastro Final Ajustado</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        .card {
+            border: 1px solid #ccc;
+            padding: 30px;
+            width: 340px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 18px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            padding-right: 40px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 12px;
+            cursor: pointer;
+            font-size: 18px;
+            user-select: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            cursor: pointer;
+            margin-top: 10px;
+            border-radius: 6px;
+            border: none;
+            background: #28a745;
+            color: white;
+            font-weight: bold;
+        }
+
+        .btn-voltar {
+            background: #6c757d;
+            font-size: 11px;
+            margin-top: 20px;
+        }
+
+        .btn-empresa {
+            background: #007bff;
+            margin-top: 15px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        h1 {
+            font-size: 26px;
+            text-align: center;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        p {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        .info-text {
+            font-size: 10px;
+            color: #555;
+            margin: -12px 0 15px 0;
+            display: block;
+            padding-left: 2px;
+        }
+
+        .error-msg {
+            color: red;
+            font-size: 11px;
+            margin-bottom: 15px;
+            display: none;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>CORTAÍ</h1>
+
+        <div id="selecao">
+            <p>Escolha o tipo de cadastro:</p>
+            <button onclick="mostrar('cliente')">Cadastrar como Cliente</button>
+            <button class="btn-empresa" onclick="mostrar('empresa')">Cadastrar como Empresa</button>
+        </div>
+
+        <form id="form-cliente" class="hidden" onsubmit="return validarSenhas('cliente')">
+            <p>BUSINESS - CADASTRO CLIENTE</p>
+
+            <div class="input-group">
+                <input type="text" placeholder="NOME" required>
+            </div>
+
+            <div class="input-group">
+                <input type="text" placeholder="SOBRENOME" required>
+            </div>
+
+            <div class="input-group">
+                <input
+                    type="text"
+                    class="maskable"
+                    placeholder="CPF (Apenas números)"
+                    pattern="^\d{11}$"
+                    maxlength="11"
+                    minlength="11"
+                    oninput="soNumeros(this)"
+                    style="-webkit-text-security: disc;"
+                    required
+                >
+                <span class="toggle-password" onclick="toggleView(this)">🔒</span>
+            </div>
+
+            <div class="input-group">
+                <input
+                    type="password"
+                    id="senha-cli"
+                    class="maskable"
+                    placeholder="SENHA"
+                    pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{6,}"
+                    required
+                >
+                <span class="toggle-password" onclick="toggleView(this)">🔒</span>
+            </div>
+            <small class="info-text">Deve conter letras (A/a), números e caracteres especiais.</small>
+
+            <div class="input-group">
+                <input
+                    type="password"
+                    id="conf-senha-cli"
+                    class="maskable"
+                    placeholder="CONFIRMAR SENHA"
+                    required
+                >
+                <span class="toggle-password" onclick="toggleView(this)">🔒</span>
+            </div>
+
+            <div id="erro-cli" class="error-msg">As senhas não coincidem!</div>
+
+            <label>
+                <input type="checkbox" style="width: auto; margin-right: 5px;" required>
+                Aceito os termos
+            </label>
+
+            <button type="submit">CADASTRAR</button>
+            <button type="button" class="btn-voltar" onclick="voltar()">VOLTAR</button>
+        </form>
+
+        <form id="form-empresa" class="hidden" onsubmit="return validarSenhas('empresa')">
+            <p>BUSINESS - CADASTRO EMPRESA</p>
+
+            <div class="input-group">
+                <input type="text" placeholder="NOME DA EMPRESA" required>
+            </div>
+
+            <div class="input-group">
+                <input
+                    type="text"
+                    class="maskable"
+                    placeholder="CNPJ (Apenas números)"
+                    pattern = "^\d{14}$"
+                    maxlength="14"
+                    minlength="14"
+                    oninput="soNumeros(this)"
+                    style="-webkit-text-security: disc;"
+                    required
+                >
+                <span class="toggle-password" onclick="toggleView(this)">🔒</span>
+            </div>
+
+            <div class="input-group">
+                <input
+                    type="password"
+                    id="senha-emp"
+                    class="maskable"
+                    placeholder="SENHA"
+                    pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{6,}"
+                    required
+                >
+                <span class="toggle-password" onclick="toggleView(this)">🔒</span>
+            </div>
+            <small class="info-text">Deve conter letras (A/a), números e caracteres especiais.</small>
+
+            <div class="input-group">
+                <input
+                    type="password"
+                    id="conf-senha-emp"
+                    class="maskable"
+                    placeholder="CONFIRMA SENHA"
+                    required
+                >
+                <span class="toggle-password" onclick="toggleView(this)">🔒</span>
+            </div>
+
+            <div class="input-group">
+                <input
+                    type="text"
+                    class="maskable"
+                    placeholder="CEP (Apenas números)"
+                    pattern = "^\d{8}$"
+                    minlength="8"
+                    maxlength="8"
+                    oninput="soNumeros(this)"
+                    style="-webkit-text-security: disc;"
+                    required
+                >
+                <span class="toggle-password" onclick="toggleView(this)">🔒</span>
+            </div>
+
+            <div class="input-group">
+                <input
+                    type="text"
+                    class="maskable"
+                    placeholder="CPF PROPRIETÁRIO"
+                    pattern = "^\d{11}$"
+                    maxlength="11"
+                    minlength="11"
+                    oninput="soNumeros(this)"
+                    style="-webkit-text-security: disc;"
+                    required
+                >
+                <span class="toggle-password" onclick="toggleView(this)">🔒</span>
+            </div>
+
+            <div id="erro-emp" class="error-msg">As senhas não coincidem!</div>
+
+            <label>
+                <input type="checkbox" style="width: auto; margin-right: 5px;" required>
+                Aceito os termos
+            </label>
+
+            <button type="submit">CADASTRAR</button>
+            <button type="button" class="btn-voltar" onclick="voltar()">VOLTAR</button>
+        </form>
+    </div>
+
+    <script>
+        function mostrar(tipo) {
+            document.getElementById('selecao').classList.add('hidden');
+            document.getElementById('form-' + tipo).classList.remove('hidden');
+        }
+
+        function voltar() {
+            document.getElementById('form-cliente').classList.add('hidden');
+            document.getElementById('form-empresa').classList.add('hidden');
+            document.getElementById('selecao').classList.remove('hidden');
+        }
+
+        function soNumeros(input) {
+            input.value = input.value.replace(/\D/g, '');
+        }
+
+        function toggleView(el) {
+            const input = el.previousElementSibling;
+            if (input.type === 'password') {
+                input.type = 'text';
+                input.style.webkitTextSecurity = 'none';
+                el.textContent = '🔓';
+            } else if (input.style.webkitTextSecurity === 'disc') {
+                input.style.webkitTextSecurity = 'none';
+                el.textContent = '🔓';
+            } else {
+                if (input.classList.contains('maskable') && !input.id.includes('senha')) {
+                    input.style.webkitTextSecurity = 'disc';
+                    el.textContent = '🔒';
+                } else {
+                    input.type = 'password';
+                    el.textContent = '🔒';
+                }
+            }
+        }
+
+        function validarSenhas(tipo) {
+            const sufixo = tipo === 'cliente' ? 'cli' : 'emp';
+            const senha = document.getElementById('senha-' + sufixo).value;
+            const conf = document.getElementById('conf-senha-' + sufixo).value;
+            const erro = document.getElementById('erro-' + sufixo);
+
+            if (senha !== conf) {
+                erro.style.display = 'block';
+                return false;
+            }
+
+            erro.style.display = 'none';
+            if (tipo === 'cliente') {
+                localStorage.setItem('nomeUsuario', document.querySelector('#form-cliente input[placeholder="NOME"]').value);
+                window.location.href = '/home_cliente';
+            } else {
+                localStorage.setItem('nomeUsuario', document.querySelector('#form-empresa input[placeholder="NOME DA EMPRESA"]').value);
+                window.location.href = '/home_empresa';
+            }
+            return false;
+        }
+    </script>
+
+</body>
+</html>
