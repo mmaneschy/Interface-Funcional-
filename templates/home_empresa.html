@@ -1,205 +1,125 @@
 <!DOCTYPE html>
+<!--suppress HtmlUnknownTarget -->
 <html lang="pt-br">
-
 <head>
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>Cortaí Business - Gestão</title>
-
-    <link
-        rel="stylesheet"
-        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    />
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cortaí - Painel Empresa</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
-        body,
-        html {
-            margin: 0;
-            padding: 0;
-            height: 100%;
-            font-family: sans-serif;
-            overflow: hidden;
-        }
+        body { font-family: sans-serif; margin: 0; padding: 0; background-color: #fafafa; overflow-x: hidden; }
+        header { background-color: #1a1a1a; display: flex; align-items: center; justify-content: space-between; padding: 15px 25px; color: white; box-shadow: 0 4px 10px rgba(0,0,0,0.15); position: relative; z-index: 1000; }
+        .logo-container { display: flex; align-items: center; gap: 10px; }
+        .logo-icon { font-size: 24px; color: #f39c12; }
+        .logo-text { font-size: 22px; font-weight: bold; letter-spacing: 1px; }
+        .logo-text span { color: #f39c12; }
+        .search-container { flex: 1; max-width: 550px; margin: 0 20px; }
+        .search-container input { width: 100%; padding: 10px 40px 10px 15px; border-radius: 20px; border: 1px solid #444; background-color: #2b2b2b; color: white; box-sizing: border-box; font-size: 14px; }
+        .menu-toggle { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+        .menu-toggle:hover { color: #f39c12; }
+        .hamburger-icon { font-size: 24px; }
+        .menu-label { font-weight: bold; font-size: 14px; letter-spacing: 1px; }
 
-        /* Mapa com filtro cinza para visual premium */
-        #map {
-            width: 100%;
-            height: 100%;
-            position: absolute;
-            z-index: 1;
-            filter: grayscale(100%) invert(5%) contrast(90%);
-        }
+        .map-wrapper { position: relative; width: 95%; max-width: 1200px; height: 500px; margin: 30px auto; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+        #map { width: 100%; height: 100%; }
 
-        /* Interface superior */
-        .top-ui {
-            position: absolute;
-            top: 20px;
-            left: 15px;
-            right: 15px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            z-index: 1000;
-        }
+        .sidebar-menu { position: fixed; top: 0; right: -280px; width: 280px; height: 100%; background-color: #1a1a1a; z-index: 2000; transition: right 0.3s ease; box-shadow: -5px 0 15px rgba(0,0,0,0.3); padding: 30px 20px; box-sizing: border-box; }
+        .sidebar-menu.active { right: 0; }
+        .close-menu { text-align: right; font-size: 24px; cursor: pointer; color: #f39c12; margin-bottom: 30px; }
+        .sidebar-menu ul { list-style: none; padding: 0; margin: 0; }
+        .sidebar-menu li { margin-bottom: 20px; }
+        .sidebar-menu a { color: white; text-decoration: none; font-size: 16px; font-weight: bold; display: block; padding: 10px; border-radius: 8px; transition: background 0.2s, color 0.2s; }
+        .sidebar-menu a:hover { background-color: #2b2b2b; color: #f39c12; }
+        .sidebar-menu .highlight-item { border: 1px solid #f39c12; color: #f39c12; text-align: center; margin-top: 40px; }
 
-        .status-container {
-            flex-grow: 1;
-            background: white;
-            display: flex;
-            align-items: center;
-            padding: 12px 18px;
-            border-radius: 30px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            font-weight: bold;
-            color: #333;
-        }
-
-        .status-dot {
-            height: 10px;
-            width: 10px;
-            background-color: #28a745;
-            border-radius: 50%;
-            display: inline-block;
-            margin-right: 10px;
-        }
-
-        /* Perfil da Empresa (Azul para diferenciar do cliente, ou manter verde se preferir) */
-        .profile-badge {
-            background: #007bff;
-            /* Azul Business conforme seu cadastro */
-            color: white;
-            padding: 10px 20px;
-            border-radius: 30px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            font-weight: bold;
-        }
-
-        .avatar-circle {
-            width: 28px;
-            height: 28px;
-            background: white;
-            color: #007bff;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 14px;
-        }
-
-        .brand-tag {
-            position: absolute;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 1000;
-            background: rgba(255, 255, 255, 0.9);
-            padding: 8px 25px;
-            border-radius: 20px;
-            font-weight: bold;
-            color: #007bff;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
+        .info-panel { position: absolute; top: 20px; left: -320px; width: 290px; background-color: #1a1a1a; color: white; z-index: 1000; padding: 20px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.4); transition: left 0.3s ease; box-sizing: border-box; border-left: 5px solid #28a745; }
+        .info-panel.active { left: 20px; }
+        .close-panel { position: absolute; top: 10px; right: 15px; cursor: pointer; color: #777; font-size: 16px; }
+        .info-panel h3 { margin-top: 5px; margin-bottom: 5px; color: #ffffff; font-size: 18px; }
+        .tag-status { background-color: #28a745; color: white; font-size: 10px; padding: 3px 8px; border-radius: 10px; font-weight: bold; display: inline-block; margin-bottom: 15px; }
+        .rating { color: #f1c40f; font-size: 14px; margin-bottom: 10px; }
+        .info-panel p { font-size: 13px; color: #ccc; margin-bottom: 15px; }
+        .btn-gerenciar { width: 100%; padding: 10px; background-color: #28a745; border: none; border-radius: 8px; color: white; font-weight: bold; cursor: pointer; }
     </style>
 </head>
-
 <body>
 
-    <div class="top-ui">
-
-        <div class="status-container">
-            <span class="status-dot"></span>
-
-            Estabelecimento Aberto
+    <header>
+        <div class="logo-container">
+            <span class="logo-icon">📍</span>
+            <div class="logo-text">CORTA<span>Í</span></div>
         </div>
-
-        <div class="profile-badge">
-
-            <div
-                class="avatar-circle"
-                id="emp-initial"
-            >
-                V
-            </div>
-
-            <span id="emp-name">
-                Visitante
-            </span>
-
+        <div class="search-container">
+            <label>
+                <input type="text" placeholder="Painel Geral de Monitoramento de Franquias..." disabled>
+            </label>
         </div>
+        <div class="menu-toggle" onclick="toggleMenu(true)">
+            <span class="hamburger-icon">☰</span>
+            <span class="menu-label">MENU</span>
+        </div>
+    </header>
+
+    <div class="map-wrapper">
+        <div id="info-panel" class="info-panel">
+            <span class="close-panel" onclick="closePanel()">✕</span>
+            <h3 id="empresa-nome">Unidade Cortaí</h3>
+            <div class="tag-status">FILIAL ATIVA</div>
+            <div class="rating" id="empresa-status">⭐⭐⭐⭐⭐</div>
+            <p id="empresa-local">Endereço da filial.</p>
+            <button class="btn-gerenciar">VER RELATÓRIO DA UNIDADE</button>
+        </div>
+        <div id="map"></div>
     </div>
 
-    <div class="brand-tag">
-        CORTAÍ BUSINESS
+    <div id="sidebar-menu" class="sidebar-menu">
+        <div class="close-menu" onclick="toggleMenu(false)">✕</div>
+        <ul>
+            <li><a href="#">Faturamento Global</a></li>
+            <li><a href="#">Desempenho por Unidade</a></li>
+            <li><a href="#">Gerenciar Agendas</a></li>
+            <li><a href="/" class="highlight-item">Sair do Painel</a></li>
+        </ul>
     </div>
-
-    <div id="map"></div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
     <script>
-        // Inicializa o mapa na mesma escala da home_cliente (João Pessoa)
-        var map = L.map('map', {
-            zoomControl: false
-        }).setView([-7.1195, -34.8450], 14);
+        function toggleMenu(open) {
+            const menu = document.getElementById('sidebar-menu');
+            if (open) menu.classList.add('active');
+            else menu.classList.remove('active');
+        }
 
-        L.tileLayer(
-            'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
-        ).addTo(map);
+        function closePanel() {
+            document.getElementById('info-panel').classList.remove('active');
+        }
 
-        // Lógica da "Setinha" (Marcador) em posição aleatória na região
-        // Gera coordenadas próximas ao centro de João Pessoa
+        const map = L.map('map', { zoomControl: false }).setView([-7.1350, -34.8650], 12);
+        L.control.zoom({ position: 'bottomright' }).addTo(map);
 
-        var latAleatoria =
-            -7.1195 + (Math.random() - 0.5) * 0.02;
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 20 }).addTo(map);
 
-        var lngAleatoria =
-            -34.8450 + (Math.random() - 0.5) * 0.02;
+        // A empresa visualiza EXATAMENTE as mesmas lojas da rede, mas NÃO vê a loja bônus aleatória do cliente
+        const franquias = [
+            { nome: "Cortaí - Varadouro", lat: -7.1145, lng: -34.8875, nota: "⭐⭐⭐⭐⭐ (4.9)", end: "Próximo à Praça Antenor Navarro, Varadouro" },
+            { nome: "Cortaí - Bairro das Indústrias", lat: -7.1820, lng: -34.9120, nota: "⭐⭐⭐⭐ (4.4)", end: "Av. das Indústrias, Distrito Industrial" },
+            { nome: "Cortaí - Alto do Mateus", lat: -7.1120, lng: -34.9080, nota: "⭐⭐⭐⭐⭐ (4.7)", end: "Rua Joca Velho, Alto do Mateus" },
+            { nome: "Cortaí - Colinas do Sul", lat: -7.1995, lng: -34.8890, nota: "⭐⭐⭐⭐ (4.5)", end: "Av. Pres. Juscelino Kubitschek, Colinas do Sul" },
+            { nome: "Cortaí - Bancários", lat: -7.1490, lng: -34.8380, nota: "⭐⭐⭐⭐⭐ (5.0)", end: "Rua Rosa Lima dos Santos, Bancários" },
+            { nome: "Cortaí - Mangabeira", lat: -7.1650, lng: -34.8290, nota: "⭐⭐⭐⭐⭐ (4.8)", end: "Av. Josefa Taveira, Mangabeira" },
+            { nome: "Cortaí - Centro de Bayeux", lat: -7.1250, lng: -34.9320, nota: "⭐⭐⭐⭐ (4.6)", end: "Av. Liberdade, Centro, Bayeux" }
+        ];
 
-        var marker = L.marker([
-            latAleatoria,
-            lngAleatoria
-        ]).addTo(map);
+        franquias.forEach(f => {
+            const marker = L.marker([f.lat, f.lng]).addTo(map);
 
-        marker
-            .bindPopup("<b>Sua Barbearia está aqui!</b>")
-            .openPopup();
-
-        // Lógica do nome dinâmico
-        window.onload = function () {
-
-            const nomeSalvo =
-                localStorage.getItem('nomeUsuario');
-
-            const elementoNome =
-                document.getElementById('emp-name');
-
-            const elementoInicial =
-                document.getElementById('emp-initial');
-
-            if (nomeSalvo && nomeSalvo.trim() !== "") {
-
-                elementoNome.innerText = nomeSalvo;
-
-                elementoInicial.innerText =
-                    nomeSalvo.charAt(0).toUpperCase();
-
-            } else {
-
-                elementoNome.innerText = "Visitante";
-
-                elementoInicial.innerText = "V";
-            }
-        };
+            marker.on('click', function() {
+                document.getElementById('empresa-nome').innerText = f.nome;
+                document.getElementById('empresa-status').innerText = f.nota;
+                document.getElementById('empresa-local').innerText = f.end;
+                document.getElementById('info-panel').classList.add('active');
+            });
+        });
     </script>
-
 </body>
-
 </html>

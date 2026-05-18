@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownTarget -->
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cortaí - Encontre as melhores barbearias</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            color: #1a1a1a;
+        }
+
+        /* --- NAVEGAÇÃO / NAVBAR --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background-color: #ffffff;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            color: #1a1a1a;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo-text span {
+            color: #f39c12;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1a1a1a;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #f39c12;
+        }
+
+        /* Divisor visual ativo sob o menu conforme o esboço */
+        .active-link {
+            border-bottom: 2px solid #1a1a1a;
+            padding-bottom: 5px;
+        }
+
+        /* --- CONTEÚDO PRINCIPAL (HERO SECTION) --- */
+        .hero {
+            max-width: 900px;
+            margin: 80px auto;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            color: #1a1a1a;
+        }
+
+        .hero h1 span {
+            color: #f39c12; /* "barbearias" em destaque laranja */
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #666666;
+            line-height: 1.6;
+            max-width: 650px;
+            margin: 0 auto 40px auto;
+        }
+
+        /* Botão arredondado idêntico à imagem */
+        .btn-cta {
+            display: inline-block;
+            padding: 16px 40px;
+            background-color: #f39c12;
+            color: #1a1a1a;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            border-radius: 30px; /* Bem ovalado como o botão enviado */
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(243, 156, 18, 0.4);
+        }
+
+        /* Responsividade para telas menores */
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+            .hero p {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo-container">
+            <span class="logo-icon">✂️</span>
+            <div class="logo-text">CORTA<span>Í</span></div>
+        </div>
+
+        <div class="nav-links">
+            <a href="#" class="active-link">Início</a>
+            <a href="#">Barbearias</a>
+            <a href="#">Contato</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Encontre as melhores <span>barbearias</span> perto de você</h1>
+
+        <p>Veja avaliações reais, descubra as melhores barberias com o nosso sistema em poucos minutos.</p>
+
+        <a href="#" class="btn-cta" onclick="irParaHome()">Encontrar Barbearias</a>
+    </section>
+
+    <script>
+        function irParaHome() {
+        const tipo = localStorage.getItem('tipoUsuario');
+        if (tipo === 'empresa') {
+            window.location.href = '/home_empresa';
+        } else {
+            window.location.href = '/home_cliente';
+        }
+    }
+    </script>
+
+</body>
+</html>
