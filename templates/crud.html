@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<!--suppress HtmlUnknownTarget, HtmlFormInputWithoutLabel -->
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cortaí - Painel CRUD</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: sans-serif;
+    background-color: #121212;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: #1a1a1a;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span { color: #f39c12; }
+
+.btn-voltar-nav {
+    text-decoration: none;
+    color: #aaa;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.btn-voltar-nav:hover { color: #f39c12; }
+
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* SEÇÃO (empresas / clientes) */
+.secao {
+    background-color: #1a1a1a;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.secao-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #2b2b2b;
+    padding-bottom: 15px;
+}
+
+.secao-header h2 { font-size: 18px; }
+
+.secao-header h2 span { color: #f39c12; }
+
+/* BOTÃO ADICIONAR */
+.btn-adicionar {
+    background: linear-gradient(90deg, #f39c12, #f1c40f);
+    color: #1a1a1a;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-adicionar:hover { opacity: 0.85; }
+
+/* TABELA */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+thead th {
+    text-align: left;
+    padding: 10px 12px;
+    color: #f39c12;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #2b2b2b;
+}
+
+tbody tr {
+    border-bottom: 1px solid #222;
+    transition: background 0.15s;
+}
+
+tbody tr:hover { background-color: #222; }
+
+tbody td {
+    padding: 12px;
+    color: #ddd;
+}
+
+.btn-editar, .btn-deletar {
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: opacity 0.2s;
+}
+
+.btn-editar {
+    background-color: #2b2b2b;
+    color: #f39c12;
+    margin-right: 5px;
+}
+
+.btn-deletar {
+    background-color: #2b2b2b;
+    color: #e74c3c;
+}
+
+.btn-editar:hover, .btn-deletar:hover { opacity: 0.75; }
+
+.vazio {
+    text-align: center;
+    color: #555;
+    padding: 30px;
+    font-size: 14px;
+}
+
+/* MODAL */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-card {
+    background: #1a1a1a;
+    border-radius: 20px;
+    padding: 30px;
+    width: 90%;
+    max-width: 420px;
+    border-left: 4px solid #f39c12;
+    position: relative;
+}
+
+.modal-card h3 {
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.modal-card h3 span { color: #f39c12; }
+
+.modal-card input {
+    width: 100%;
+    padding: 12px 15px;
+    background: #2b2b2b;
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.modal-card input:focus {
+    outline: 1px solid #f39c12;
+    background: #333;
+}
+
+.modal-card input::placeholder { color: #666; }
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.btn-salvar {
+    flex: 1;
+    padding: 12px;
+    background: linear-gradient(90deg, #f39c12, #f1c40f);
+    border: none;
+    border-radius: 10px;
+    color: #1a1a1a;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-cancelar {
+    flex: 1;
+    padding: 12px;
+    background: #2b2b2b;
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-cancelar:hover { background: #383838; }
+
+@media (max-width: 600px) {
+    nav { padding: 15px 20px; }
+    .secao { padding: 20px 15px; }
+    thead { display: none; }
+    tbody tr { display: block; padding: 10px 0; }
+    tbody td { display: block; padding: 5px 12px; }
+    tbody td::before {
+        content: attr(data-label) ": ";
+        color: #f39c12;
+        font-size: 11px;
+        font-weight: bold;
+    }
+}
+    </style>
+</head>
+<body>
+<nav>
+    <div class="logo">✂️ CORTA<span>Í</span></div>
+    <a href="#" onclick="history.back()" class="btn-voltar-nav">← Voltar</a>
+</nav>
+
+<div class="container">
+
+    <!-- SEÇÃO EMPRESAS -->
+    <div class="secao">
+        <div class="secao-header">
+            <h2>🏢 <span>Empresas</span> Cadastradas</h2>
+            <button class="btn-adicionar" onclick="abrirModal('empresa')">+ Adicionar</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome da Empresa</th>
+                    <th>CNPJ</th>
+                    <th>CEP</th>
+                    <th>CPF Proprietário</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="tabela-empresas">
+                <!-- preenchido pelo JS -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- SEÇÃO CLIENTES -->
+    <div class="secao">
+        <div class="secao-header">
+            <h2>👤 <span>Clientes</span> Cadastrados</h2>
+            <button class="btn-adicionar" onclick="abrirModal('cliente')">+ Adicionar</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Sobrenome</th>
+                    <th>CPF</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="tabela-clientes">
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<div class="modal-overlay" id="modal-empresa">
+    <div class="modal-card">
+        <h3>🏢 <span id="titulo-modal-empresa">Adicionar</span> Empresa</h3>
+        <input type="hidden" id="empresa-id">
+        <input type="text" id="empresa-nome" placeholder="Nome da Empresa">
+        <input type="text" id="empresa-cnpj" placeholder="CNPJ (00.000.000/0000-00)" maxlength="18" oninput="mascaraCNPJ(this)">
+        <input type="text" id="empresa-cep" placeholder="CEP (00000-000)" maxlength="9" oninput="mascaraCEP(this)">
+        <input type="text" id="empresa-cpf" placeholder="CPF Proprietário (000.000.000-00)" maxlength="14" oninput="mascaraCPF(this)">
+        <div class="modal-actions">
+            <button class="btn-salvar" onclick="salvarEmpresa()">Salvar</button>
+            <button class="btn-cancelar" onclick="fecharModal('empresa')">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modal-cliente">
+    <div class="modal-card">
+        <h3>👤 <span id="titulo-modal-cliente">Adicionar</span> Cliente</h3>
+        <input type="hidden" id="cliente-id">
+        <input type="text" id="cliente-nome" placeholder="Nome">
+        <input type="text" id="cliente-sobrenome" placeholder="Sobrenome">
+        <input type="text" id="cliente-cpf" placeholder="CPF (000.000.000-00)" maxlength="14" oninput="mascaraCPF(this)">
+        <div class="modal-actions">
+            <button class="btn-salvar" onclick="salvarCliente()">Salvar</button>
+            <button class="btn-cancelar" onclick="fecharModal('cliente')">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let empresas = JSON.parse(localStorage.getItem('empresas')) || [];
+    let clientes = JSON.parse(localStorage.getItem('clientes')) || [];
+
+    function salvarStorage() {
+        localStorage.setItem('empresas', JSON.stringify(empresas));
+        localStorage.setItem('clientes', JSON.stringify(clientes));
+    }
+
+    function renderEmpresas() {
+        const tbody = document.getElementById('tabela-empresas');
+        if (empresas.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" class="vazio">Nenhuma empresa cadastrada.</td></tr>';
+            return;
+        }
+        tbody.innerHTML = empresas.map(e => `
+            <tr>
+                <td data-label="Nome">${e.nome}</td>
+                <td data-label="CNPJ">${e.cnpj}</td>
+                <td data-label="CEP">${e.cep}</td>
+                <td data-label="CPF Prop.">${e.cpf}</td>
+                <td>
+                    <button class="btn-editar" onclick="editarEmpresa(${e.id})">✏️ Editar</button>
+                    <button class="btn-deletar" onclick="deletarEmpresa(${e.id})">🗑️ Deletar</button>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    function renderClientes() {
+        const tbody = document.getElementById('tabela-clientes');
+        if (clientes.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="4" class="vazio">Nenhum cliente cadastrado.</td></tr>';
+            return;
+        }
+        tbody.innerHTML = clientes.map(c => `
+            <tr>
+                <td data-label="Nome">${c.nome}</td>
+                <td data-label="Sobrenome">${c.sobrenome}</td>
+                <td data-label="CPF">${c.cpf}</td>
+                <td>
+                    <button class="btn-editar" onclick="editarCliente(${c.id})">✏️ Editar</button>
+                    <button class="btn-deletar" onclick="deletarCliente(${c.id})">🗑️ Deletar</button>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    function abrirModal(tipo) {
+        document.getElementById(`modal-${tipo}`).classList.add('active');
+    }
+
+    function fecharModal(tipo) {
+        document.getElementById(`modal-${tipo}`).classList.remove('active');
+        limparModal(tipo);
+    }
+
+    function limparModal(tipo) {
+        if (tipo === 'empresa') {
+            document.getElementById('empresa-id').value = '';
+            document.getElementById('empresa-nome').value = '';
+            document.getElementById('empresa-cnpj').value = '';
+            document.getElementById('empresa-cep').value = '';
+            document.getElementById('empresa-cpf').value = '';
+            document.getElementById('titulo-modal-empresa').textContent = 'Adicionar';
+        } else {
+            document.getElementById('cliente-id').value = '';
+            document.getElementById('cliente-nome').value = '';
+            document.getElementById('cliente-sobrenome').value = '';
+            document.getElementById('cliente-cpf').value = '';
+            document.getElementById('titulo-modal-cliente').textContent = 'Adicionar';
+        }
+    }
+
+    function salvarEmpresa() {
+        const id    = document.getElementById('empresa-id').value;
+        const nome  = document.getElementById('empresa-nome').value.trim();
+        const cnpj  = document.getElementById('empresa-cnpj').value.trim();
+        const cep   = document.getElementById('empresa-cep').value.trim();
+        const cpf   = document.getElementById('empresa-cpf').value.trim();
+
+        if (!nome || !cnpj || !cep || !cpf) {
+            alert('Preencha todos os campos.');
+            return;
+        }
+
+        if (id) {
+            // Editar
+            const idx = empresas.findIndex(e => e.id == id);
+            empresas[idx] = { id: Number(id), nome, cnpj, cep, cpf };
+        } else {
+            // Criar
+            const novoId = empresas.length > 0 ? Math.max(...empresas.map(e => e.id)) + 1 : 1;
+            empresas.push({ id: novoId, nome, cnpj, cep, cpf });
+        }
+
+        salvarStorage();
+        renderEmpresas();
+        fecharModal('empresa');
+    }
+
+    function editarEmpresa(id) {
+        const e = empresas.find(e => e.id === id);
+        document.getElementById('empresa-id').value   = e.id;
+        document.getElementById('empresa-nome').value  = e.nome;
+        document.getElementById('empresa-cnpj').value  = e.cnpj;
+        document.getElementById('empresa-cep').value   = e.cep;
+        document.getElementById('empresa-cpf').value   = e.cpf;
+        document.getElementById('titulo-modal-empresa').textContent = 'Editar';
+        abrirModal('empresa');
+    }
+
+    function deletarEmpresa(id) {
+        if (!confirm('Deseja deletar esta empresa?')) return;
+        empresas = empresas.filter(e => e.id !== id);
+        salvarStorage();
+        renderEmpresas();
+    }
+
+     function salvarCliente() {
+        const id        = document.getElementById('cliente-id').value;
+        const nome      = document.getElementById('cliente-nome').value.trim();
+        const sobrenome = document.getElementById('cliente-sobrenome').value.trim();
+        const cpf       = document.getElementById('cliente-cpf').value.trim();
+
+        if (!nome || !sobrenome || !cpf) {
+            alert('Preencha todos os campos.');
+            return;
+        }
+
+        if (id) {
+            // Editar
+            const idx = clientes.findIndex(c => c.id == id);
+            clientes[idx] = { id: Number(id), nome, sobrenome, cpf };
+        } else {
+            // Criar
+            const novoId = clientes.length > 0 ? Math.max(...clientes.map(c => c.id)) + 1 : 1;
+            clientes.push({ id: novoId, nome, sobrenome, cpf });
+        }
+
+        salvarStorage();
+        renderClientes();
+        fecharModal('cliente');
+    }
+
+    function editarCliente(id) {
+        const c = clientes.find(c => c.id === id);
+        document.getElementById('cliente-id').value        = c.id;
+        document.getElementById('cliente-nome').value      = c.nome;
+        document.getElementById('cliente-sobrenome').value = c.sobrenome;
+        document.getElementById('cliente-cpf').value       = c.cpf;
+        document.getElementById('titulo-modal-cliente').textContent = 'Editar';
+        abrirModal('cliente');
+    }
+
+    function deletarCliente(id) {
+        if (!confirm('Deseja deletar este cliente?')) return;
+        clientes = clientes.filter(c => c.id !== id);
+        salvarStorage();
+        renderClientes();
+    }
+    // ── MÁSCARAS ───────────────────────────────────────
+    function mascaraCPF(input) {
+        let v = input.value.replace(/\D/g, "").slice(0, 11);
+        v = v.replace(/(\d{3})(\d)/, "$1.$2");
+        v = v.replace(/(\d{3})(\d)/, "$1.$2");
+        v = v.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+        input.value = v;
+    }
+
+    function mascaraCNPJ(input) {
+        let v = input.value.replace(/\D/g, "").slice(0, 14);
+        v = v.replace(/^(\d{2})(\d)/, "$1.$2");
+        v = v.replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3");
+        v = v.replace(/\.(\d{3})(\d)/, ".$1/$2");
+        v = v.replace(/(\d{4})(\d)/, "$1-$2");
+        input.value = v;
+    }
+
+    function mascaraCEP(input) {
+        let v = input.value.replace(/\D/g, "").slice(0, 8);
+        v = v.replace(/^(\d{5})(\d)/, "$1-$2");
+        input.value = v;
+    }
+
+    renderEmpresas();
+    renderClientes();
+</script>
+
+</body>
+</html>
