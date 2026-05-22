@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!--suppress HtmlFormInputWithoutLabel, HtmlUnknownTarget -->
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
@@ -22,40 +21,88 @@
         .hamburger-icon { font-size: 24px; }
         .menu-label { font-weight: bold; font-size: 14px; letter-spacing: 1px; }
 
-        .map-wrapper { position: relative; width: 95%; max-width: 1200px; height: 500px; margin: 30px auto; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+        .map-wrapper { position: relative; width: 95%; max-width: 1200px; height: 550px; margin: 30px auto; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
         #map { width: 100%; height: 100%; }
 
-        .sidebar-menu { position: fixed; top: 0; right: -280px; width: 280px; height: 100%; background-color: #1a1a1a; z-index: 2000; transition: right 0.3s ease; box-shadow: -5px 0 15px rgba(0,0,0,0.3); padding: 30px 20px; box-sizing: border-box; }
+        /* MENU LATERAL ADAPTATIVO */
+        .sidebar-menu { position: fixed; top: 0; right: -280px; width: 280px; height: 100%; background-color: #1a1a1a; z-index: 2000; transition: right 0.3s ease; box-shadow: -5px 0 15px rgba(0,0,0,0.3); padding: 30px 20px; box-sizing: border-box; display: flex; flex-direction: column; }
         .sidebar-menu.active { right: 0; }
-        .close-menu { text-align: right; font-size: 24px; cursor: pointer; color: #f39c12; margin-bottom: 30px; }
-        .sidebar-menu ul { list-style: none; padding: 0; margin: 0; }
-        .sidebar-menu li { margin-bottom: 20px; }
-        .sidebar-menu a { color: white; text-decoration: none; font-size: 16px; font-weight: bold; display: block; padding: 10px; border-radius: 8px; transition: background 0.2s, color 0.2s; }
-        .sidebar-menu a:hover { background-color: #2b2b2b; color: #f39c12; }
-        .sidebar-menu .highlight-item { border: 1px solid #f39c12; color: #f39c12; text-align: center; margin-top: 40px; }
-        .sidebar-menu .highlight-item:hover { background-color: #f39c12; color: #1a1a1a; }
+        .close-menu { text-align: right; font-size: 24px; cursor: pointer; color: #f39c12; margin-bottom: 15px; }
 
-        .info-panel { position: absolute; top: 20px; left: -320px; width: 290px; background-color: #1a1a1a; color: white; z-index: 1000; padding: 20px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.4); transition: left 0.3s ease; box-sizing: border-box; border-left: 5px solid #f39c12; }
+        .user-profile-box { background: #2b2b2b; padding: 15px; border-radius: 12px; margin-bottom: 15px; border-left: 4px solid #f39c12; }
+        .user-profile-box .welcome { font-size: 11px; color: #888; text-transform: uppercase; }
+        .user-profile-box .username { font-size: 16px; color: #fff; font-weight: bold; margin-top: 3px; }
+
+        .favorites-section { flex: 1; overflow-y: auto; margin-bottom: 15px; }
+        .favorites-section h4 { color: #f39c12; font-size: 13px; text-transform: uppercase; margin: 0 0 10px 0; letter-spacing: 1px; }
+        .fav-list { list-style: none; padding: 0; margin: 0; }
+        .fav-item { color: #fff; padding: 8px 10px; background: #2b2b2b; border-radius: 6px; margin-bottom: 8px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+        .fav-item span { color: #f1c40f; }
+
+        .account-actions { border-top: 1px solid #333; padding-top: 15px; }
+        .btn-action-user { width: 100%; text-align: left; background: none; border: none; color: #bbb; padding: 10px; font-size: 14px; font-weight: bold; cursor: pointer; border-radius: 8px; }
+        .btn-action-user:hover { background-color: #2b2b2b; color: #ff4757; }
+        .btn-link-menu { color: #f39c12 !important; border-bottom: 1px dashed #333 !important; border-radius: 0 !important; margin-bottom: 5px; }
+        .btn-link-menu:hover { background-color: #2b2b2b !important; color: #fff !important; }
+
+        /* PAINEL INFORMATIVO LATERAL COMPACTO */
+        .info-panel { position: absolute; top: 20px; left: -320px; width: 290px; background-color: #1a1a1a; color: white; z-index: 1000; padding: 15px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.4); transition: left 0.3s ease; box-sizing: border-box; border-left: 5px solid #f39c12; }
         .info-panel.active { left: 20px; }
-        .close-panel { position: absolute; top: 10px; right: 15px; cursor: pointer; color: #777; font-size: 16px; }
-        .close-panel:hover { color: white; }
-        .info-panel h3 { margin-top: 5px; margin-bottom: 10px; color: #ffffff; font-size: 18px; }
-        .rating { color: #f1c40f; font-size: 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 5px; }
+        .close-panel { position: absolute; top: 10px; right: 15px; cursor: pointer; color: #bbbbbb; font-size: 16px; z-index: 10; }
+        .panel-img { width: 100%; height: 120px; border-radius: 10px; object-fit: cover; margin-bottom: 10px; background-color: #2b2b2b; }
+        .info-panel h3 { margin: 5px 0; color: #ffffff; font-size: 18px; }
+        .rating { color: #f1c40f; font-size: 14px; margin-bottom: 8px; display: flex; align-items: center; gap: 5px; }
         .rating span { color: #bbb; font-size: 12px; }
-        .info-panel p { font-size: 13px; color: #ccc; line-height: 1.4; text-align: left; margin: 0; }
-        .btn-agendar { width: 100%; padding: 10px; background: linear-gradient(90deg, #f39c12 0%, #f1c40f 100%); border: none; border-radius: 8px; color: #1a1a1a; font-weight: bold; margin-top: 15px; cursor: pointer; }
+        .info-panel p { font-size: 13px; color: #ccc; line-height: 1.4; margin-bottom: 12px; }
+
+        .btn-container { display: flex; flex-direction: column; gap: 8px; }
+        .btn-expand { width: 100%; padding: 12px; background-color: #2b2b2b; border: 1px solid #444; border-radius: 8px; color: #fff; font-weight: bold; cursor: pointer; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 5px; }
+        .btn-expand:hover { background-color: #383838; color: #f39c12; }
+
+        /* MODAL EXPANDIDO (AVALIAÇÃO + RANKING) */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 3000; display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .modal-card { background-color: #1a1a1a; width: 90%; max-width: 550px; max-height: 85vh; border-radius: 25px; overflow-y: auto; color: white; padding: 30px; box-sizing: border-box; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+
+        .modal-gallery { display: flex; gap: 10px; margin-bottom: 20px; }
+        .modal-gallery img { width: 50%; height: 130px; object-fit: cover; border-radius: 12px; }
+
+        .modal-header-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .modal-header-info h2 { margin: 0; font-size: 24px; }
+
+        .btn-fav-toggle { padding: 10px 15px; background-color: #2b2b2b; border: 1px solid #f39c12; color: #f39c12; font-weight: bold; border-radius: 8px; cursor: pointer; font-size: 12px; }
+        .btn-fav-toggle.active { background-color: #f39c12; color: #1a1a1a; }
+
+        /* Gráfico de Classificação */
+        .playstore-ranking { background: #2b2b2b; padding: 15px; border-radius: 15px; margin: 20px 0; }
+        .ranking-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 12px; color: #aaa; }
+        .bar-bg { flex: 1; height: 8px; background-color: #444; border-radius: 4px; overflow: hidden; }
+        .bar-fill { height: 100%; background-color: #f1c40f; border-radius: 4px; transition: width 0.4s ease; }
+
+        /* Formulário de Avaliação */
+        .review-form-box { background: #2b2b2b; padding: 20px; border-radius: 15px; margin-top: 20px; border: 1px dashed #444; }
+        .review-form-box h4 { margin: 0 0 12px 0; font-size: 15px; color: #fff; }
+
+        .star-rating-input { display: flex; gap: 8px; margin-bottom: 12px; font-size: 22px; }
+        .star-clickable { cursor: pointer; color: #444; transition: color 0.1s; }
+        .star-clickable.active { color: #f1c40f; }
+
+        .review-form-box textarea { width: 100%; height: 60px; background: #1a1a1a; border: 1px solid #444; border-radius: 8px; color: white; padding: 10px; box-sizing: border-box; resize: none; font-size: 13px; }
+        .char-counter { text-align: right; font-size: 11px; color: #777; margin-top: 4px; }
+        .btn-enviar-aval { width: 100%; padding: 12px; background: linear-gradient(90deg, #f39c12 0%, #f1c40f 100%); border: none; border-radius: 8px; color: #1a1a1a; font-weight: bold; margin-top: 12px; cursor: pointer; font-size: 13px; }
+        .btn-cadastro-alternativo { width: 100%; padding: 12px; background-color: #f39c12; border: none; border-radius: 8px; color: #1a1a1a; font-weight: bold; font-size: 13px; cursor: pointer; }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="logo-container">
+        <div class="logo-container" onclick="focarTodasUnidades()" style="cursor:pointer;">
             <span class="logo-icon">📍</span>
             <div class="logo-text">CORTA<span>Í</span></div>
         </div>
         <div class="search-container">
-            <input type="text" placeholder="Buscar barbearias ou bairros...">
-            <span class="search-icon">🔍</span>
+            <input type="text" id="input-busca" placeholder="Buscar barbearias ou bairros..." onkeypress="verificarEnterBusca(event)">
+            <span class="search-icon" onclick="executarBuscaBarbearia()">🔍</span>
         </div>
         <div class="menu-toggle" onclick="toggleMenu(true)">
             <span class="hamburger-icon">☰</span>
@@ -66,71 +113,323 @@
     <div class="map-wrapper">
         <div id="info-panel" class="info-panel">
             <span class="close-panel" onclick="closePanel()">✕</span>
+            <img class="panel-img" id="barbearia-img" src="" alt="Foto da Barbearia">
             <h3 id="barbearia-nome">Nome da Barbearia</h3>
-            <div class="rating" id="barbearia-status">⭐⭐⭐⭐⭐ <span>(5.0)</span></div>
-            <p id="barbearia-local">Endereço detalhado aqui.</p>
-            <button class="btn-agendar">AGENDAR HORÁRIO</button>
+            <div class="rating" id="barbearia-status"></div>
+            <p id="barbearia-local"></p>
+            <div class="btn-container">
+                <button class="btn-expand" onclick="openExpandedModal()"><span>⛶</span> Ver Detalhes e Avaliar</button>
+            </div>
         </div>
         <div id="map"></div>
     </div>
 
     <div id="sidebar-menu" class="sidebar-menu">
         <div class="close-menu" onclick="toggleMenu(false)">✕</div>
-        <ul>
-            <li><a href="#">Minha Conta</a></li>
-            <li><a href="#">Meus Agendamentos</a></li>
-            <li><a href="#">Favoritos</a></li>
-            <li><a href="#">Configurações</a></li>
-            <li><a href="/" class="highlight-item">Cadastre-se / Sair</a></li>
-        </ul>
+
+        <div id="user-info-block">
+            <div class="user-profile-box">
+                <div class="welcome">Conta Ativa</div>
+                <div class="username" id="display-user-name">Usuário Cortaí</div>
+            </div>
+
+            <div class="favorites-section">
+                <h4>⭐ Minhas Favoritas</h4>
+                <ul id="lista-favoritas" class="fav-list">
+                    </ul>
+            </div>
+        </div>
+
+        <div class="account-actions" id="menu-actions-container">
+            </div>
+    </div>
+
+    <div id="expanded-modal" class="modal-overlay">
+        <div class="modal-card">
+            <span class="close-panel" onclick="closeExpandedModal()">✕</span>
+
+            <div class="modal-gallery">
+                <img id="modal-img-1" src="" alt="Foto 1">
+                <img id="modal-img-2" src="" alt="Foto 2">
+            </div>
+
+            <div class="modal-header-info">
+                <div>
+                    <h2 id="modal-nome">Nome da Unidade</h2>
+                    <div class="rating" id="modal-rating" style="margin-top: 5px;"></div>
+                </div>
+                <button id="btn-fav" class="btn-fav-toggle" onclick="toggleFavoritoAtivo()">❤️ Favoritar</button>
+            </div>
+
+            <p style="color: #bbb; font-size: 13px; margin: 0 0 15px 0;"><b>Endereço:</b> <span id="modal-local"></span></p>
+
+            <div class="playstore-ranking">
+                <h4 style="margin: 0 0 10px 0; font-size: 14px;">Classificação por Estrelas</h4>
+                <div class="ranking-row"><span>5 ★</span><div class="bar-bg"><div id="bar-5" class="bar-fill"></div></div><span id="txt-5">0</span></div>
+                <div class="ranking-row"><span>4 ★</span><div class="bar-bg"><div id="bar-4" class="bar-fill"></div></div><span id="txt-4">0</span></div>
+                <div class="ranking-row"><span>3 ★</span><div class="bar-bg"><div id="bar-3" class="bar-fill"></div></div><span id="txt-3">0</span></div>
+                <div class="ranking-row"><span>2 ★</span><div class="bar-bg"><div id="bar-2" class="bar-fill"></div></div><span id="txt-2">0</span></div>
+                <div class="ranking-row"><span>1 ★</span><div class="bar-bg"><div id="bar-1" class="bar-fill"></div></div><span id="txt-1">0</span></div>
+            </div>
+
+            <div id="avaliar-form-container" class="review-form-box">
+                </div>
+        </div>
     </div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
+        let map = null; // Instanciado globalmente de forma correta
+        let barbeariaSelecionada = null;
+        let notaSelecionadaNoForm = 0;
+        let listaFavoritosIds = [];
+        let tabelaMarcadoresMap = [];
+
+        const barbearias = [
+            { id: 1, nome: "Cortaí - Varadouro", lat: -7.1145, lng: -34.8875, nota: "⭐⭐⭐⭐⭐ <span>(4.9)</span>", end: "Próximo à Praça Antenor Navarro, Varadouro", fotos: ["https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=400", "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400"], votos: {5: 140, 4: 22, 3: 4, 2: 1, 1: 0} },
+            { id: 2, nome: "Cortaí - Bairro das Indústrias", lat: -7.1820, lng: -34.9120, nota: "⭐⭐⭐⭐ <span>(4.4)</span>", end: "Av. das Indústrias, Distrito Industrial", fotos: ["https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=400", "https://images.unsplash.com/photo-1512864084360-7c0c4d0a0845?w=400"], votos: {5: 65, 4: 30, 3: 12, 2: 5, 1: 2} },
+            { id: 3, nome: "Cortaí - Alto do Mateus", lat: -7.1120, lng: -34.9080, nota: "⭐⭐⭐⭐⭐ <span>(4.7)</span>", end: "Rua Joca Velho, Alto do Mateus", fotos: ["https://images.unsplash.com/photo-1593702295094-aea22597af65?w=400", "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400"], votos: {5: 98, 4: 15, 3: 5, 2: 2, 1: 1} },
+            { id: 4, nome: "Cortaí - Colinas do Sul", lat: -7.1995, lng: -34.8890, nota: "⭐⭐⭐⭐ <span>(4.5)</span>", end: "Av. Pres. Juscelino Kubitschek, Colinas do Sul", fotos: ["https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=400", "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=400"], votos: {5: 70, 4: 25, 3: 8, 2: 1, 1: 0} },
+            { id: 5, nome: "Cortaí - Bancários", lat: -7.1490, lng: -34.8380, nota: "⭐⭐⭐⭐⭐ <span>(5.0)</span>", end: "Rua Rosa Lima dos Santos, Bancários", fotos: ["https://images.unsplash.com/photo-1512864084360-7c0c4d0a0845?w=400", "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=400"], votos: {5: 210, 4: 5, 3: 0, 2: 0, 1: 0} },
+            { id: 6, nome: "Cortaí - Mangabeira", lat: -7.1650, lng: -34.8290, nota: "⭐⭐⭐⭐⭐ <span>(4.8)</span>", end: "Av. Josefa Taveira, Mangabeira", fotos: ["https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400", "https://images.unsplash.com/photo-1593702295094-aea22597af65?w=400"], votos: {5: 185, 4: 20, 3: 6, 2: 1, 1: 1} },
+            { id: 7, nome: "Cortaí - Centro de Bayeux", lat: -7.1250, lng: -34.9320, nota: "⭐⭐⭐⭐ <span>(4.6)</span>", end: "Av. Liberdade, Centro, Bayeux", fotos: ["https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=400", "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=400"], votos: {5: 88, 4: 18, 3: 4, 2: 2, 1: 0} }
+        ];
+
+        // MAPEAMENTO DO LOGIN / CADASTRO AO INICIAR
+        document.addEventListener("DOMContentLoaded", function() {
+            const nomeSalvo = localStorage.getItem('nomeUsuario');
+            const infoBlock = document.getElementById('user-info-block');
+            const actionsContainer = document.getElementById('menu-actions-container');
+
+            if (nomeSalvo && nomeSalvo.trim() !== "") {
+                document.getElementById('display-user-name').innerText = nomeSalvo;
+                infoBlock.style.display = "block";
+                actionsContainer.innerHTML = `
+                    <button class="btn-action-user btn-link-menu" onclick="window.location.href='/crud'">📋 Painel CRUD</button>
+                    <button class="btn-action-user btn-link-menu" onclick="focarTodasUnidadesComMenu()">🏢 Ver Todas as Unidades</button>
+                    <button class="btn-action-user" onclick="logout()">🚪 Sair da Conta</button>
+                    <button class="btn-action-user" style="color: #ff4757;" onclick="excluirConta()">⚠️ Excluir Conta</button>
+                `;
+                renderFavoritosNoPerfil();
+            } else {
+                infoBlock.style.display = "none";
+                actionsContainer.innerHTML = `
+                    <button class="btn-action-user btn-link-menu" onclick="window.location.href='/crud'">📋 Painel CRUD</button>
+                    <button class="btn-action-user btn-link-menu" onclick="focarTodasUnidadesComMenu()">🏢 Ver Todas as Unidades</button>
+                    <button class="btn-cadastro-alternativo" onclick="irParaCadastro()">✨ Cadastre-se / Entrar</button>
+                `;
+            }
+            inicializarMapaEDados();
+        });
+
+        function irParaCadastro() { window.location.href = '/cadastro'; }
+        function logout() { localStorage.removeItem('nomeUsuario'); window.location.href = '/'; }
+
+        function excluirConta() {
+            if(confirm("Deseja mesmo excluir sua conta? Todos os favoritos sumirão.")) {
+                localStorage.clear();
+                window.location.href = '/';
+            }
+        }
+
         function toggleMenu(open) {
             const menu = document.getElementById('sidebar-menu');
             if (open) menu.classList.add('active');
             else menu.classList.remove('active');
         }
 
-        function closePanel() {
-            document.getElementById('info-panel').classList.remove('active');
+        function closePanel() { document.getElementById('info-panel').classList.remove('active'); }
+
+        // SISTEMA DE BUSCA CORRIGIDO
+        function verificarEnterBusca(e) {
+            if(e.key === 'Enter') executarBuscaBarbearia();
         }
 
-        // Centraliza o mapa englobando a grande João Pessoa e Bayeux
-        const map = L.map('map', { zoomControl: false }).setView([-7.1350, -34.8650], 12);
-        L.control.zoom({ position: 'bottomright' }).addTo(map);
+        function executarBuscaBarbearia() {
+            const termo = document.getElementById('input-busca').value.toLowerCase().trim();
+            closePanel();
 
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 20 }).addTo(map);
+            if(termo === "") {
+                focarTodasUnidades();
+                return;
+            }
 
-        // Lista de barbearias distribuídas geograficamente conforme solicitado
-        const barbearias = [
-            { nome: "Cortaí - Varadouro", lat: -7.1145, lng: -34.8875, nota: "⭐⭐⭐⭐⭐ <span>(4.9)</span>", end: "Próximo à Praça Antenor Navarro, Varadouro" },
-            { nome: "Cortaí - Bairro das Indústrias", lat: -7.1820, lng: -34.9120, nota: "⭐⭐⭐⭐ <span>(4.4)</span>", end: "Av. das Indústrias, Distrito Industrial" },
-            { nome: "Cortaí - Alto do Mateus", lat: -7.1120, lng: -34.9080, nota: "⭐⭐⭐⭐⭐ <span>(4.7)</span>", end: "Rua Joca Velho, Alto do Mateus" },
-            { nome: "Cortaí - Colinas do Sul", lat: -7.1995, lng: -34.8890, nota: "⭐⭐⭐⭐ <span>(4.5)</span>", end: "Av. Pres. Juscelino Kubitschek, Colinas do Sul" },
-            { nome: "Cortaí - Bancários", lat: -7.1490, lng: -34.8380, nota: "⭐⭐⭐⭐⭐ <span>(5.0)</span>", end: "Rua Rosa Lima dos Santos, Bancários" },
-            { nome: "Cortaí - Mangabeira", lat: -7.1650, lng: -34.8290, nota: "⭐⭐⭐⭐⭐ <span>(4.8)</span>", end: "Av. Josefa Taveira, Mangabeira" },
-            { nome: "Cortaí - Centro de Bayeux", lat: -7.1250, lng: -34.9320, nota: "⭐⭐⭐⭐ <span>(4.6)</span>", end: "Av. Liberdade, Centro, Bayeux" },
-
-            // MARCADOR ALEATÓRIO EXCLUSIVO DO CLIENTE (Às margens da BR-230 no Cristo/Novais)
-            { nome: "Sua Barbearia Recomendada", lat: -7.1420, lng: -34.8770, nota: "⭐⭐⭐⭐⭐ <span>(4.9)</span>", end: "Marginal da BR-230, Próximo ao Viaduto de Cristo", especial: true }
-        ];
-
-        barbearias.forEach(b => {
-            const marker = L.marker([b.lat, b.lng]).addTo(map);
-
-            marker.on('click', function() {
-                document.getElementById('barbearia-nome').innerText = b.nome;
-                document.getElementById('barbearia-status').innerHTML = b.nota;
-                document.getElementById('barbearia-local').innerText = b.end;
-                document.getElementById('info-panel').classList.add('active'); // Corrigido!
+            let achou = false;
+            barbearias.forEach(b => {
+                if(b.nome.toLowerCase().includes(termo) || b.end.toLowerCase().includes(termo)) {
+                    if(!achou) {
+                        map.setView([b.lat, b.lng], 15);
+                        abrirPainelInformativo(b);
+                        achou = true;
+                    }
+                }
             });
 
-            if(b.especial) {
-                marker.bindPopup("<b>Sua Barbearia está aqui!</b>").openPopup();
+            if(!achou) alert("Nenhuma barbearia ou bairro encontrado com esse termo!");
+        }
+
+        function focarTodasUnidades() {
+            map.setView([-7.1350, -34.8650], 12);
+        }
+
+        function focarTodasUnidadesComMenu() {
+            focarTodasUnidades();
+            toggleMenu(false);
+        }
+
+        function abrirPainelInformativo(b) {
+            barbeariaSelecionada = b;
+            document.getElementById('barbearia-img').src = b.fotos[0];
+            document.getElementById('barbearia-nome').innerText = b.nome;
+            document.getElementById('barbearia-status').innerHTML = b.nota;
+            document.getElementById('barbearia-local').innerText = b.end;
+            document.getElementById('info-panel').classList.add('active');
+        }
+
+        function renderPlayStoreGraph() {
+            if(!barbeariaSelecionada) return;
+            const v = barbeariaSelecionada.votos;
+            const total = v[5] + v[4] + v[3] + v[2] + v[1];
+
+            for(let i = 1; i <= 5; i++) {
+                const pct = total > 0 ? Math.round((v[i] / total) * 100) : 0;
+                document.getElementById(`bar-${i}`).style.width = pct + "%";
+                document.getElementById(`txt-${i}`).innerText = `${v[i]} (${pct}%)`;
             }
-        });
+        }
+
+        function openExpandedModal() {
+            if(!barbeariaSelecionada) return;
+            document.getElementById('modal-nome').innerText = barbeariaSelecionada.nome;
+            document.getElementById('modal-rating').innerHTML = barbeariaSelecionada.nota;
+            document.getElementById('modal-local').innerText = barbeariaSelecionada.end;
+            document.getElementById('modal-img-1').src = barbeariaSelecionada.fotos[0];
+            document.getElementById('modal-img-2').src = barbeariaSelecionada.fotos[1];
+
+            const btnFav = document.getElementById('btn-fav');
+            const formContainer = document.getElementById('avaliar-form-container');
+            const nomeSalvo = localStorage.getItem('nomeUsuario');
+
+            if(!nomeSalvo) {
+                btnFav.style.display = "none";
+                formContainer.innerHTML = `
+                    <h4 style="text-align:center; margin:0; color:#aaa;">⚠️ Faça login ou Cadastre-se para poder avaliar esta unidade!</h4>
+                `;
+            } else {
+                btnFav.style.display = "block";
+                if(listaFavoritosIds.includes(barbeariaSelecionada.id)) {
+                    btnFav.classList.add('active');
+                    btnFav.innerText = "❤️ Favoritada";
+                } else {
+                    btnFav.classList.remove('active');
+                    btnFav.innerText = "❤️ Favoritar";
+                }
+
+                formContainer.innerHTML = `
+                    <h4>Deixe sua avaliação técnica</h4>
+                    <div class="star-rating-input">
+                        <span class="star-clickable" onclick="setFormStars(1)">★</span>
+                        <span class="star-clickable" onclick="setFormStars(2)">★</span>
+                        <span class="star-clickable" onclick="setFormStars(3)">★</span>
+                        <span class="star-clickable" onclick="setFormStars(4)">★</span>
+                        <span class="star-clickable" onclick="setFormStars(5)">★</span>
+                    </div>
+                    <textarea id="review-comment" maxlength="100" placeholder="Como foi sua experiência nessa barbearia? (Máx. 100 caracteres)" oninput="updateCharCounter()"></textarea>
+                    <div class="char-counter" id="char-count">100 caracteres restantes</div>
+                    <button class="btn-enviar-aval" onclick="enviarNovaAvaliacao()">SUBMETER AVALIAÇÃO</button>
+                `;
+                setFormStars(0);
+            }
+
+            renderPlayStoreGraph();
+            document.getElementById('expanded-modal').classList.add('active');
+        }
+
+        function closeExpandedModal() { document.getElementById('expanded-modal').classList.remove('active'); }
+
+        function setFormStars(nota) {
+            notaSelecionadaNoForm = nota;
+            const stars = document.querySelectorAll('.star-clickable');
+            stars.forEach((star, idx) => {
+                if(idx < nota) star.classList.add('active');
+                else star.classList.remove('active');
+            });
+        }
+
+        function updateCharCounter() {
+            const campo = document.getElementById('review-comment');
+            if(campo) {
+                const len = campo.value.length;
+                document.getElementById('char-count').innerText = `${100 - len} caracteres restantes`;
+            }
+        }
+
+        function enviarNovaAvaliacao() {
+            if(notaSelecionadaNoForm === 0) {
+                alert("Por favor, selecione uma quantidade de estrelas antes de enviar!");
+                return;
+            }
+            barbeariaSelecionada.votos[notaSelecionadaNoForm] += 1;
+            alert("Avaliação registrada com sucesso! Os dados gráficos foram atualizados.");
+            renderPlayStoreGraph();
+            setFormStars(0);
+            const campo = document.getElementById('review-comment');
+            if(campo) campo.value = "";
+            updateCharCounter();
+        }
+
+        function toggleFavoritoAtivo() {
+            const id = barbeariaSelecionada.id;
+            const idx = listaFavoritosIds.indexOf(id);
+            const btnFav = document.getElementById('btn-fav');
+
+            if(idx > -1) {
+                listaFavoritosIds.splice(idx, 1);
+                btnFav.classList.remove('active');
+                btnFav.innerText = "❤️ Favoritar";
+            } else {
+                listaFavoritosIds.push(id);
+                btnFav.classList.add('active');
+                btnFav.innerText = "❤️ Favoritada";
+            }
+            renderFavoritosNoPerfil();
+        }
+
+        function renderFavoritosNoPerfil() {
+            const container = document.getElementById('lista-favoritas');
+            if(!container) return;
+            container.innerHTML = "";
+
+            if(listaFavoritosIds.length === 0) {
+                container.innerHTML = "<li style='color:#666; font-size:12px;'>Nenhuma favoritada.</li>";
+                return;
+            }
+
+            barbearias.forEach(b => {
+                if(listaFavoritosIds.includes(b.id)) {
+                    const li = document.createElement('li');
+                    li.className = "fav-item";
+                    li.innerHTML = `${b.nome} <span>${b.nota.split(' ')[0]}</span>`;
+                    container.appendChild(li);
+                }
+            });
+        }
+
+        function inicializarMapaEDados() {
+            // Removido o 'let' daqui para usar a variável global correta
+            map = L.map('map', { zoomControl: false }).setView([-7.1350, -34.8650], 12);
+            L.control.zoom({ position: 'bottomright' }).addTo(map);
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 20 }).addTo(map);
+
+            barbearias.forEach(b => {
+                const marker = L.marker([b.lat, b.lng]).addTo(map);
+                tabelaMarcadoresMap.push({ id: b.id, marker: marker });
+
+                marker.on('click', function() {
+                    abrirPainelInformativo(b);
+                });
+            });
+        }
     </script>
 </body>
 </html>

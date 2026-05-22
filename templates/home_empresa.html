@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!--suppress HtmlUnknownTarget -->
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
@@ -13,46 +12,88 @@
         .logo-icon { font-size: 24px; color: #f39c12; }
         .logo-text { font-size: 22px; font-weight: bold; letter-spacing: 1px; }
         .logo-text span { color: #f39c12; }
-        .search-container { flex: 1; max-width: 550px; margin: 0 20px; }
-        .search-container input { width: 100%; padding: 10px 40px 10px 15px; border-radius: 20px; border: 1px solid #444; background-color: #2b2b2b; color: white; box-sizing: border-box; font-size: 14px; }
+        .search-container { flex: 1; max-width: 550px; margin: 0 20px; position: relative; }
+        .search-container input { width: 100%; padding: 12px 40px 12px 15px; border-radius: 20px; border: 1px solid #444; background-color: #2b2b2b; color: white; box-sizing: border-box; font-size: 14px; letter-spacing: 0.5px; }
+        .search-container input::placeholder { color: #777; }
+        .search-icon { position: absolute; right: 15px; top: 12px; color: #28a745; cursor: pointer; }
+
         .menu-toggle { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
         .menu-toggle:hover { color: #f39c12; }
         .hamburger-icon { font-size: 24px; }
         .menu-label { font-weight: bold; font-size: 14px; letter-spacing: 1px; }
 
-        .map-wrapper { position: relative; width: 95%; max-width: 1200px; height: 500px; margin: 30px auto; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+        .map-wrapper { position: relative; width: 95%; max-width: 1300px; height: 600px; margin: 35px auto; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
         #map { width: 100%; height: 100%; }
 
-        .sidebar-menu { position: fixed; top: 0; right: -280px; width: 280px; height: 100%; background-color: #1a1a1a; z-index: 2000; transition: right 0.3s ease; box-shadow: -5px 0 15px rgba(0,0,0,0.3); padding: 30px 20px; box-sizing: border-box; }
-        .sidebar-menu.active { right: 0; }
-        .close-menu { text-align: right; font-size: 24px; cursor: pointer; color: #f39c12; margin-bottom: 30px; }
-        .sidebar-menu ul { list-style: none; padding: 0; margin: 0; }
-        .sidebar-menu li { margin-bottom: 20px; }
-        .sidebar-menu a { color: white; text-decoration: none; font-size: 16px; font-weight: bold; display: block; padding: 10px; border-radius: 8px; transition: background 0.2s, color 0.2s; }
-        .sidebar-menu a:hover { background-color: #2b2b2b; color: #f39c12; }
-        .sidebar-menu .highlight-item { border: 1px solid #f39c12; color: #f39c12; text-align: center; margin-top: 40px; }
+        /* CLASSE CSS PARA MUDAR A COR DO MARCADOR PARA ROXO */
+        .marcador-parceiro {
+            filter: hue-rotate(140deg) saturate(140%);
+        }
 
-        .info-panel { position: absolute; top: 20px; left: -320px; width: 290px; background-color: #1a1a1a; color: white; z-index: 1000; padding: 20px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.4); transition: left 0.3s ease; box-sizing: border-box; border-left: 5px solid #28a745; }
+        /* MENU LATERAL ADAPTATIVO */
+        .sidebar-menu { position: fixed; top: 0; right: -300px; width: 300px; height: 100%; background-color: #1a1a1a; z-index: 2000; transition: right 0.3s ease; box-shadow: -5px 0 15px rgba(0,0,0,0.3); padding: 30px 20px; box-sizing: border-box; display: flex; flex-direction: column; }
+        .sidebar-menu.active { right: 0; }
+        .close-menu { text-align: right; font-size: 24px; cursor: pointer; color: #f39c12; margin-bottom: 20px; }
+
+        .user-profile-box { background: #2b2b2b; padding: 15px; border-radius: 12px; margin-bottom: 20px; border-left: 4px solid #28a745; }
+        .user-profile-box .welcome { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+        .user-profile-box .username { font-size: 16px; color: #fff; font-weight: bold; margin-top: 3px; }
+
+        .menu-links-corporate { flex: 1; list-style: none; padding: 0; margin: 0; }
+        .menu-links-corporate li { margin-bottom: 12px; }
+        .menu-links-corporate button { width: 100%; text-align: left; border: none; color: white; font-size: 14px; font-weight: bold; display: block; padding: 12px; border-radius: 8px; background-color: #2b2b2b; cursor: pointer; transition: background 0.2s, color 0.2s; }
+        .menu-links-corporate button:hover { background-color: #333; color: #28a745; }
+
+        .account-actions { border-top: 1px solid #333; padding-top: 15px; }
+        .btn-action-user { width: 100%; text-align: left; background: none; border: none; color: #bbb; padding: 12px; font-size: 14px; font-weight: bold; cursor: pointer; border-radius: 8px; }
+        .btn-action-user:hover { background-color: #2b2b2b; color: #ff4757; }
+
+        /* PAINEL INFORMATIVO LATERAL COMPACTO */
+        .info-panel { position: absolute; top: 20px; left: -340px; width: 310px; background-color: #1a1a1a; color: white; z-index: 1000; padding: 15px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.4); transition: left 0.3s ease; box-sizing: border-box; border-left: 5px solid #28a745; }
         .info-panel.active { left: 20px; }
-        .close-panel { position: absolute; top: 10px; right: 15px; cursor: pointer; color: #777; font-size: 16px; }
-        .info-panel h3 { margin-top: 5px; margin-bottom: 5px; color: #ffffff; font-size: 18px; }
-        .tag-status { background-color: #28a745; color: white; font-size: 10px; padding: 3px 8px; border-radius: 10px; font-weight: bold; display: inline-block; margin-bottom: 15px; }
-        .rating { color: #f1c40f; font-size: 14px; margin-bottom: 10px; }
-        .info-panel p { font-size: 13px; color: #ccc; margin-bottom: 15px; }
-        .btn-gerenciar { width: 100%; padding: 10px; background-color: #28a745; border: none; border-radius: 8px; color: white; font-weight: bold; cursor: pointer; }
+        .close-panel { position: absolute; top: 10px; right: 15px; cursor: pointer; color: #bbbbbb; font-size: 16px; z-index: 10; }
+        .panel-img { width: 100%; height: 130px; border-radius: 10px; object-fit: cover; margin-bottom: 12px; background-color: #2b2b2b; }
+        .info-panel h3 { margin: 5px 0; color: #ffffff; font-size: 18px; }
+
+        .tag-status { color: white; font-size: 10px; padding: 4px 9px; border-radius: 10px; font-weight: bold; display: inline-block; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .tag-corporate { background-color: #28a745; }
+        .tag-partner { background-color: #8e44ad; }
+
+        .rating { color: #f1c40f; font-size: 13px; margin-bottom: 10px; display: flex; align-items: center; gap: 5px; }
+        .rating span { color: #bbb; font-size: 12px; }
+        .info-panel p { font-size: 13px; color: #ccc; line-height: 1.4; margin-bottom: 15px; }
+
+        .btn-container { display: flex; flex-direction: column; gap: 8px; }
+        .btn-expand { width: 100%; padding: 12px; background-color: #2b2b2b; border: 1px solid #444; border-radius: 8px; color: #fff; font-weight: bold; cursor: pointer; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 5px; transition: background 0.2s; }
+        .btn-expand:hover { background-color: #383838; color: #28a745; }
+
+        /* MODAL EXPANDIDO */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 3000; display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .modal-card { background-color: #1a1a1a; width: 90%; max-width: 550px; max-height: 85vh; border-radius: 25px; overflow-y: auto; color: white; padding: 30px; box-sizing: border-box; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+
+        .modal-gallery { display: flex; gap: 10px; margin-bottom: 20px; }
+        .modal-gallery img { width: 50%; height: 130px; object-fit: cover; border-radius: 12px; }
+
+        .modal-header-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .modal-header-info h2 { margin: 0; font-size: 24px; }
+
+        .playstore-ranking { background: #2b2b2b; padding: 15px; border-radius: 15px; margin: 20px 0; }
+        .ranking-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 12px; color: #aaa; }
+        .bar-bg { flex: 1; height: 8px; background-color: #444; border-radius: 4px; overflow: hidden; }
+        .bar-fill { height: 100%; background-color: #f1c40f; border-radius: 4px; transition: width 0.4s ease; }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="logo-container">
+        <div class="logo-container" onclick="focarTodasFranquias()" style="cursor:pointer;">
             <span class="logo-icon">📍</span>
             <div class="logo-text">CORTA<span>Í</span></div>
         </div>
         <div class="search-container">
-            <label>
-                <input type="text" placeholder="Painel Geral de Monitoramento de Franquias..." disabled>
-            </label>
+            <input type="text" id="input-busca-empresa" placeholder="Buscar filiais ou bairros da rede..." onkeypress="verificarEnterBusca(event)">
+            <span class="search-icon" onclick="executarBuscaFranquia()">🔍</span>
         </div>
         <div class="menu-toggle" onclick="toggleMenu(true)">
             <span class="hamburger-icon">☰</span>
@@ -63,63 +104,285 @@
     <div class="map-wrapper">
         <div id="info-panel" class="info-panel">
             <span class="close-panel" onclick="closePanel()">✕</span>
+            <img class="panel-img" id="empresa-img" src="" alt="Foto da Unidade">
             <h3 id="empresa-nome">Unidade Cortaí</h3>
-            <div class="tag-status">FILIAL ATIVA</div>
-            <div class="rating" id="empresa-status">⭐⭐⭐⭐⭐</div>
-            <p id="empresa-local">Endereço da filial.</p>
-            <button class="btn-gerenciar">VER RELATÓRIO DA UNIDADE</button>
+            <div id="empresa-tag" class="tag-status">FILIAL ATIVA</div>
+            <div class="rating" id="empresa-status"></div>
+            <p id="empresa-local">Carregando localização...</p>
+            <div class="btn-container">
+                <button class="btn-expand" onclick="openExpandedModal()"><span>⛶</span> Ver Detalhes e Avaliações</button>
+            </div>
         </div>
         <div id="map"></div>
     </div>
 
     <div id="sidebar-menu" class="sidebar-menu">
         <div class="close-menu" onclick="toggleMenu(false)">✕</div>
-        <ul>
-            <li><a href="#">Faturamento Global</a></li>
-            <li><a href="#">Desempenho por Unidade</a></li>
-            <li><a href="#">Gerenciar Agendas</a></li>
-            <li><a href="/" class="highlight-item">Sair do Painel</a></li>
+
+        <div class="user-profile-box">
+            <div class="welcome">Corporativo Ativo</div>
+            <div class="username" id="display-empresa-user">Gerente Cortaí</div>
+        </div>
+
+        <ul class="menu-links-corporate">
+            <li><button onclick="focarTodasFranquiasComMenu()">🏢 Ver Todas as Filiais</button></li>
+            <li><button onclick="window.location.href='/crud'">📋 Painel CRUD</button></li>
         </ul>
+
+        <div class="account-actions">
+            <button class="btn-action-user" onclick="logoutEmpresa()">🚪 Sair do Painel</button>
+            <button class="btn-action-user" style="color: #ff4757;" onclick="excluirContaEmpresa()">⚠️ Excluir Conta Empresa</button>
+        </div>
+    </div>
+
+    <div id="expanded-modal" class="modal-overlay">
+        <div class="modal-card">
+            <span class="close-panel" onclick="closeExpandedModal()">✕</span>
+
+            <div class="modal-gallery">
+                <img id="modal-img-1" src="" alt="Foto 1">
+                <img id="modal-img-2" src="" alt="Foto 2">
+            </div>
+
+            <div class="modal-header-info">
+                <div>
+                    <h2 id="modal-nome">Nome da Unidade</h2>
+                    <div class="rating" id="modal-rating" style="margin-top: 5px;"></div>
+                </div>
+            </div>
+
+            <p style="color: #bbb; font-size: 13px; margin: 0 0 15px 0;"><b>Endereço:</b> <span id="modal-local"></span></p>
+
+            <div class="playstore-ranking">
+                <h4 style="margin: 0 0 10px 0; font-size: 14px; color: #28a745;">Métricas de Classificação por Estrelas</h4>
+                <div class="ranking-row"><span>5 ★</span><div class="bar-bg"><div id="bar-5" class="bar-fill"></div></div><span id="txt-5">0</span></div>
+                <div class="ranking-row"><span>4 ★</span><div class="bar-bg"><div id="bar-4" class="bar-fill"></div></div><span id="txt-4">0</span></div>
+                <div class="ranking-row"><span>3 ★</span><div class="bar-bg"><div id="bar-3" class="bar-fill"></div></div><span id="txt-3">0</span></div>
+                <div class="ranking-row"><span>2 ★</span><div class="bar-bg"><div id="bar-2" class="bar-fill"></div></div><span id="txt-2">0</span></div>
+                <div class="ranking-row"><span>1 ★</span><div class="bar-bg"><div id="bar-1" class="bar-fill"></div></div><span id="txt-1">0</span></div>
+            </div>
+        </div>
     </div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
+        let map = null;
+        let barbeariaSelecionada = null;
+        let tabelaMarcadoresEmpresa = [];
+
+        const franquias = [
+            { id: 1, nome: "Cortaí - Varadouro", lat: -7.1145, lng: -34.8875, nota: "⭐⭐⭐⭐⭐ <span>(4.9)</span>", end: "Próximo à Praça Antenor Navarro, Varadouro", fotos: ["https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=400", "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400"], votos: {5: 140, 4: 22, 3: 4, 2: 1, 1: 0}, ehParceira: false },
+            { id: 2, nome: "Cortaí - Bairro das Indústrias", lat: -7.1820, lng: -34.9120, nota: "⭐⭐⭐⭐ <span>(4.4)</span>", end: "Av. das Indústrias, Distrito Industrial", fotos: ["https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=400", "https://images.unsplash.com/photo-1512864084360-7c0c4d0a0845?w=400"], votos: {5: 65, 4: 30, 3: 12, 2: 5, 1: 2}, ehParceira: false },
+            { id: 3, nome: "Cortaí - Alto do Mateus", lat: -7.1120, lng: -34.9080, nota: "⭐⭐⭐⭐⭐ <span>(4.7)</span>", end: "Rua Joca Velho, Alto do Mateus", fotos: ["https://images.unsplash.com/photo-1593702295094-aea22597af65?w=400", "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400"], votos: {5: 98, 4: 15, 3: 5, 2: 2, 1: 1}, ehParceira: false },
+            { id: 4, nome: "Cortaí - Colinas do Sul", lat: -7.1995, lng: -34.8890, nota: "⭐⭐⭐⭐ <span>(4.5)</span>", end: "Av. Pres. Juscelino Kubitschek, Colinas do Sul", fotos: ["https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=400", "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=400"], votos: {5: 70, 4: 25, 3: 8, 2: 1, 1: 0}, ehParceira: false },
+            { id: 5, nome: "Cortaí - Bancários", lat: -7.1490, lng: -34.8380, nota: "⭐⭐⭐⭐⭐ <span>(5.0)</span>", end: "Rua Rosa Lima dos Santos, Bancários", fotos: ["https://images.unsplash.com/photo-1512864084360-7c0c4d0a0845?w=400", "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=400"], votos: {5: 210, 4: 5, 3: 0, 2: 0, 1: 0}, ehParceira: false },
+            { id: 6, nome: "Cortaí - Mangabeira", lat: -7.1650, lng: -34.8290, nota: "⭐⭐⭐⭐⭐ <span>(4.8)</span>", end: "Av. Josefa Taveira, Mangabeira", fotos: ["https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400", "https://images.unsplash.com/photo-1593702295094-aea22597af65?w=400"], votos: {5: 185, 4: 20, 3: 6, 2: 1, 1: 1}, ehParceira: false },
+            { id: 7, nome: "Cortaí - Centro de Bayeux", lat: -7.1250, lng: -34.9320, nota: "⭐⭐⭐⭐ <span>(4.6)</span>", end: "Av. Liberdade, Centro, Bayeux", fotos: ["https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=400", "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=400"], votos: {5: 88, 4: 18, 3: 4, 2: 2, 1: 0}, ehParceira: false }
+        ];
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const nomeSalvo = localStorage.getItem('nomeUsuario');
+            if (nomeSalvo && nomeSalvo.trim() !== "") {
+                document.getElementById('display-empresa-user').innerText = nomeSalvo;
+            }
+            inicializarMapaEmpresa();
+        });
+
+        function logoutEmpresa() {
+            localStorage.removeItem('nomeUsuario');
+            window.location.href = '/';
+        }
+
+        function excluirContaEmpresa() {
+            if(confirm("Deseja mesmo excluir sua conta corporativa? Os painéis de franquia serão desconectados.")) {
+                const nomeAtual = localStorage.getItem('nomeUsuario');
+                const empresas = JSON.parse(localStorage.getItem('empresas')) || [];
+                const atualizadas = empresas.filter(e => e.nome !== nomeAtual);
+                localStorage.setItem('empresas', JSON.stringify(atualizadas));
+                localStorage.removeItem('nomeUsuario');
+                window.location.href = '/';
+            }
+        }
+
         function toggleMenu(open) {
             const menu = document.getElementById('sidebar-menu');
             if (open) menu.classList.add('active');
             else menu.classList.remove('active');
         }
 
+        function verificarEnterBusca(e) {
+            if(e.key === 'Enter') executarBuscaFranquia();
+        }
+
+        function executarBuscaFranquia() {
+            const termo = document.getElementById('input-busca-empresa').value.toLowerCase().trim();
+            closePanel();
+
+            if(termo === "") {
+                focarTodasFranquias();
+                return;
+            }
+
+            let achou = false;
+            franquias.forEach(f => {
+                if(f.nome.toLowerCase().includes(termo) || f.end.toLowerCase().includes(termo)) {
+                    if(!achou) {
+                        map.setView([f.lat, f.lng], 15);
+                        abrirPainelInformativo(f);
+                        achou = true;
+                    }
+                }
+            });
+
+            if(!achou) alert("Nenhuma filial encontrada com esse termo!");
+        }
+
+        function focarTodasFranquias() {
+            map.setView([-7.1350, -34.8650], 12);
+        }
+
+        function focarTodasFranquiasComMenu() {
+            focarTodasFranquias();
+            toggleMenu(false);
+        }
+
         function closePanel() {
             document.getElementById('info-panel').classList.remove('active');
         }
 
-        const map = L.map('map', { zoomControl: false }).setView([-7.1350, -34.8650], 12);
-        L.control.zoom({ position: 'bottomright' }).addTo(map);
+        function abrirPainelInformativo(b) {
+            barbeariaSelecionada = b;
+            document.getElementById('empresa-img').src = b.fotos[0];
+            document.getElementById('empresa-nome').innerText = b.nome;
+            document.getElementById('empresa-status').innerHTML = b.nota;
+            document.getElementById('empresa-local').innerText = b.end;
 
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 20 }).addTo(map);
+            const tag = document.getElementById('empresa-tag');
+            if(b.ehParceira) {
+                tag.innerText = "UNIDADE PARCEIRA";
+                tag.className = "tag-status tag-partner";
+                document.getElementById('info-panel').style.borderLeft = "5px solid #8e44ad";
+            } else {
+                tag.innerText = "FILIAL ATIVA";
+                tag.className = "tag-status tag-corporate";
+                document.getElementById('info-panel').style.borderLeft = "5px solid #28a745";
+            }
 
-        // A empresa visualiza EXATAMENTE as mesmas lojas da rede, mas NÃO vê a loja bônus aleatória do cliente
-        const franquias = [
-            { nome: "Cortaí - Varadouro", lat: -7.1145, lng: -34.8875, nota: "⭐⭐⭐⭐⭐ (4.9)", end: "Próximo à Praça Antenor Navarro, Varadouro" },
-            { nome: "Cortaí - Bairro das Indústrias", lat: -7.1820, lng: -34.9120, nota: "⭐⭐⭐⭐ (4.4)", end: "Av. das Indústrias, Distrito Industrial" },
-            { nome: "Cortaí - Alto do Mateus", lat: -7.1120, lng: -34.9080, nota: "⭐⭐⭐⭐⭐ (4.7)", end: "Rua Joca Velho, Alto do Mateus" },
-            { nome: "Cortaí - Colinas do Sul", lat: -7.1995, lng: -34.8890, nota: "⭐⭐⭐⭐ (4.5)", end: "Av. Pres. Juscelino Kubitschek, Colinas do Sul" },
-            { nome: "Cortaí - Bancários", lat: -7.1490, lng: -34.8380, nota: "⭐⭐⭐⭐⭐ (5.0)", end: "Rua Rosa Lima dos Santos, Bancários" },
-            { nome: "Cortaí - Mangabeira", lat: -7.1650, lng: -34.8290, nota: "⭐⭐⭐⭐⭐ (4.8)", end: "Av. Josefa Taveira, Mangabeira" },
-            { nome: "Cortaí - Centro de Bayeux", lat: -7.1250, lng: -34.9320, nota: "⭐⭐⭐⭐ (4.6)", end: "Av. Liberdade, Centro, Bayeux" }
-        ];
+            document.getElementById('info-panel').classList.add('active');
+        }
 
-        franquias.forEach(f => {
-            const marker = L.marker([f.lat, f.lng]).addTo(map);
+        function renderPlayStoreGraph() {
+            if(!barbeariaSelecionada) return;
+            const v = barbeariaSelecionada.votos;
+            const total = v[5] + v[4] + v[3] + v[2] + v[1];
+
+            for(let i = 1; i <= 5; i++) {
+                const pct = total > 0 ? Math.round((v[i] / total) * 100) : 0;
+                document.getElementById(`bar-${i}`).style.width = pct + "%";
+                document.getElementById(`txt-${i}`).innerText = `${v[i]} (${pct}%)`;
+            }
+        }
+
+        function openExpandedModal() {
+            if(!barbeariaSelecionada) return;
+            document.getElementById('modal-nome').innerText = barbeariaSelecionada.nome;
+            document.getElementById('modal-rating').innerHTML = barbeariaSelecionada.nota;
+            document.getElementById('modal-local').innerText = barbeariaSelecionada.end;
+            document.getElementById('modal-img-1').src = barbeariaSelecionada.fotos[0];
+            document.getElementById('modal-img-2').src = barbeariaSelecionada.fotos[1];
+
+            renderPlayStoreGraph();
+            document.getElementById('expanded-modal').classList.add('active');
+        }
+
+        function closeExpandedModal() {
+            document.getElementById('expanded-modal').classList.remove('active');
+        }
+
+        function buscarEnderecoReal(lat, lng, objetoLoja) {
+            const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`;
+
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    if (data && data.address) {
+                        const rua = data.address.road || data.address.suburb || "Rua projetada";
+                        const bairro = data.address.neighbourhood || data.address.suburb || "Bairro Não Mapeado";
+                        const cidade = data.address.city || data.address.town || "João Pessoa";
+
+                        objetoLoja.end = `${rua}, ${bairro} - ${cidade}, PB`;
+                    }
+                })
+                .catch(err => {
+                    console.log("Erro ao buscar endereço real: ", err);
+                    objetoLoja.end = "Região Central, João Pessoa - PB";
+                });
+        }
+
+        function gerarBarbeariaAleatoria() {
+            const minLat = -7.1600, maxLat = -7.1100;
+            const minLng = -34.8900, maxLng = -34.8300;
+
+            const latAleatoria = Math.random() * (maxLat - minLat) + minLat;
+            const lngAleatoria = Math.random() * (maxLng - minLng) + minLng;
+
+            // PUXA O NOME SALVO NO LOCALSTORAGE (OU USA FALLBACK)
+            const nomeCadastrado = localStorage.getItem('nomeUsuario');
+            const nomeFinalBarbearia = (nomeCadastrado && nomeCadastrado.trim() !== "") ? nomeCadastrado : "Sua Barbearia Parceira";
+
+            const novaLoja = {
+                id: 999,
+                nome: nomeFinalBarbearia,
+                lat: latAleatoria,
+                lng: lngAleatoria,
+                nota: "⭐⭐⭐⭐⭐ <span>(4.8)</span>",
+                end: "Buscando endereço real...",
+                fotos: [
+                    "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400",
+                    "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=400"
+                ],
+                votos: { 5: 112, 4: 18, 3: 2, 2: 0, 1: 0 },
+                ehParceira: true
+            };
+
+            buscarEnderecoReal(latAleatoria, lngAleatoria, novaLoja);
+            franquias.push(novaLoja);
+
+            // GERA O ÍCONE COM A CLASSE ROXA VIA HUE-ROTATE
+            const iconeRoxo = L.classNameInstance = L.icon({
+                iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+                shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+                iconSize: [25, 41],
+                iconAnchor: [12, 41],
+                popupAnchor: [1, -34],
+                shadowSize: [41, 41],
+                className: 'marcador-parceiro' // Classe aplicada aqui!
+            });
+
+            const marker = L.marker([novaLoja.lat, novaLoja.lng], { icon: iconeRoxo }).addTo(map);
+            tabelaMarcadoresEmpresa.push({ id: novaLoja.id, marker: marker });
 
             marker.on('click', function() {
-                document.getElementById('empresa-nome').innerText = f.nome;
-                document.getElementById('empresa-status').innerText = f.nota;
-                document.getElementById('empresa-local').innerText = f.end;
-                document.getElementById('info-panel').classList.add('active');
+                abrirPainelInformativo(novaLoja);
             });
-        });
+        }
+
+        function inicializarMapaEmpresa() {
+            map = L.map('map', { zoomControl: false }).setView([-7.1350, -34.8650], 12);
+            L.control.zoom({ position: 'bottomright' }).addTo(map);
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 20 }).addTo(map);
+
+            franquias.forEach(f => {
+                const marker = L.marker([f.lat, f.lng]).addTo(map);
+                tabelaMarcadoresEmpresa.push({ id: f.id, marker: marker });
+
+                marker.on('click', function() {
+                    abrirPainelInformativo(f);
+                });
+            });
+
+            gerarBarbeariaAleatoria();
+        }
     </script>
 </body>
 </html>

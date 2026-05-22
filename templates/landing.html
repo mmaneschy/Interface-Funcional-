@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!--suppress HtmlUnknownTarget -->
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
@@ -10,8 +9,9 @@
             font-family: sans-serif;
             margin: 0;
             padding: 0;
-            background-color: #ffffff;
-            color: #1a1a1a;
+            background-color: #121212; /* Padronizado Dark Mode */
+            color: #ffffff;
+            overflow-x: hidden;
         }
 
         /* --- NAVEGAÇÃO / NAVBAR --- */
@@ -20,18 +20,22 @@
             justify-content: space-between;
             align-items: center;
             padding: 20px 50px;
-            background-color: #ffffff;
+            background-color: #1a1a1a;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 10;
         }
 
         .logo-container {
             display: flex;
             align-items: center;
             gap: 10px;
+            cursor: pointer;
         }
 
         .logo-icon {
             font-size: 28px;
-            color: #1a1a1a;
+            color: #f39c12;
         }
 
         .logo-text {
@@ -52,51 +56,79 @@
 
         .nav-links a {
             text-decoration: none;
-            color: #1a1a1a;
+            color: #ffffff;
             font-size: 16px;
             font-weight: 500;
             transition: color 0.2s;
         }
 
         .nav-links a:hover {
-            color: #f39c12;
+            color: #28a745;
         }
 
-        /* Divisor visual ativo sob o menu conforme o esboço */
         .active-link {
-            border-bottom: 2px solid #1a1a1a;
+            border-bottom: 2px solid #28a745;
             padding-bottom: 5px;
         }
 
-        /* --- CONTEÚDO PRINCIPAL (HERO SECTION) --- */
+        .btn-nav-cadastro {
+            background-color: #2b2b2b;
+            color: white;
+            border: 1px solid #444;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .btn-nav-cadastro:hover {
+            background-color: #28a745;
+            color: white;
+        }
+
+        /* --- CONTEÚDO PRINCIPAL (HERO SECTION COM IMAGEM DE FUNDO) --- */
         .hero {
-            max-width: 900px;
-            margin: 80px auto;
+            position: relative;
+            min-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             text-align: center;
             padding: 0 20px;
+            /* Imagem de barbearia estilizada com overlay escuro para contraste */
+            background-image: linear-gradient(rgba(18, 18, 18, 0.75), rgba(18, 18, 18, 0.95)),
+                              url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=1200&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
         }
 
         .hero h1 {
-            font-size: 46px;
+            font-size: 48px;
             font-weight: 800;
             line-height: 1.2;
             margin-bottom: 25px;
-            color: #1a1a1a;
+            color: #ffffff;
+            max-width: 800px;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.5);
         }
 
         .hero h1 span {
-            color: #f39c12; /* "barbearias" em destaque laranja */
+            color: #f39c12;
         }
 
         .hero p {
             font-size: 18px;
-            color: #666666;
+            color: #cccccc;
             line-height: 1.6;
             max-width: 650px;
             margin: 0 auto 40px auto;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.6);
         }
 
-        /* Botão arredondado idêntico à imagem */
         .btn-cta {
             display: inline-block;
             padding: 16px 40px;
@@ -105,65 +137,321 @@
             text-decoration: none;
             font-weight: bold;
             font-size: 16px;
-            border-radius: 30px; /* Bem ovalado como o botão enviado */
-            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
             transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            border: none;
         }
 
         .btn-cta:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(243, 156, 18, 0.4);
+            box-shadow: 0 6px 20px rgba(243, 156, 18, 0.6);
         }
 
-        /* Responsividade para telas menores */
+        /* --- TELA FLUTUANTE (MODAL COMPACTO) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 3000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background-color: #1a1a1a;
+            width: 90%;
+            max-width: 500px;
+            max-height: 85vh;
+            border-radius: 25px;
+            overflow-y: auto;
+            color: white;
+            padding: 30px;
+            box-sizing: border-box;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-left: 5px solid #28a745;
+        }
+
+        .close-panel {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            cursor: pointer;
+            color: #bbbbbb;
+            font-size: 20px;
+            transition: color 0.2s;
+        }
+        .close-panel:hover { color: #ff4757; }
+
+        .modal-card h2 {
+            margin-top: 0;
+            font-size: 22px;
+            color: #ffffff;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+
+        /* Lista de Barbearias */
+        .barber-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .barber-item {
+            background: #2b2b2b;
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s, transform 0.1s;
+            border: 1px solid #383838;
+        }
+
+        .barber-item:hover {
+            background: #333333;
+            transform: translateX(4px);
+            border-color: #28a745;
+        }
+
+        .barber-info-main h3 {
+            margin: 0 0 5px 0;
+            font-size: 16px;
+            color: #fff;
+        }
+
+        .barber-info-main p {
+            margin: 0;
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        .barber-rating-tag {
+            background: #121212;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #f1c40f;
+            font-weight: bold;
+        }
+
+        /* Detalhes da Barbearia */
+        .btn-back {
+            background: none;
+            border: none;
+            color: #28a745;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 15px;
+            padding: 0;
+            font-size: 14px;
+        }
+
+        .panel-img {
+            width: 100%;
+            height: 160px;
+            border-radius: 12px;
+            object-fit: cover;
+            margin-bottom: 15px;
+            background-color: #2b2b2b;
+        }
+
+        .rating-stars {
+            color: #f1c40f;
+            font-size: 14px;
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .rating-stars span {
+            color: #bbb;
+            font-size: 12px;
+        }
+
+        .barber-detail-address {
+            font-size: 13px;
+            color: #ccc;
+            line-height: 1.4;
+            margin-bottom: 20px;
+        }
+
+        /* Gráfico de Classificação Estilo Play Store */
+        .playstore-ranking {
+            background: #2b2b2b;
+            padding: 15px;
+            border-radius: 15px;
+            margin-top: 15px;
+        }
+
+        .ranking-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        .bar-bg {
+            flex: 1;
+            height: 8px;
+            background-color: #444;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background-color: #f1c40f;
+            border-radius: 4px;
+            transition: width 0.4s ease;
+        }
+
         @media (max-width: 768px) {
-            nav {
-                padding: 20px;
-                flex-direction: column;
-                gap: 15px;
-            }
-            .hero h1 {
-                font-size: 32px;
-            }
-            .hero p {
-                font-size: 15px;
-            }
+            nav { padding: 20px; flex-direction: column; gap: 15px; }
+            .hero h1 { font-size: 32px; }
+            .hero p { font-size: 15px; }
+            .hero { min-height: 60vh; background-attachment: scroll; }
         }
     </style>
 </head>
 <body>
 
     <nav>
-        <div class="logo-container">
+        <div class="logo-container" onclick="window.location.reload()">
             <span class="logo-icon">✂️</span>
             <div class="logo-text">CORTA<span>Í</span></div>
         </div>
 
         <div class="nav-links">
             <a href="#" class="active-link">Início</a>
-            <a href="#">Barbearias</a>
-            <a href="#">Contato</a>
+            <a href="#" onclick="abrirListaBarbearias()">Barbearias</a>
+            <a href="/crud">Painel CRUD</a>
+            <a href="/cadastro" class="btn-nav-cadastro">Cadastrar-se</a>
         </div>
     </nav>
 
     <section class="hero">
         <h1>Encontre as melhores <span>barbearias</span> perto de você</h1>
 
-        <p>Veja avaliações reais, descubra as melhores barberias com o nosso sistema em poucos minutos.</p>
+        <p>Veja avaliações reais, descubra as melhores barbearias com nosso sistema em poucos minutos.</p>
 
-        <a href="#" class="btn-cta" onclick="irParaHome()">Encontrar Barbearias</a>
+        <a href="/home_cliente" class="btn-cta" style="display: inline-block; text-align: center;">Encontrar Barbearias</a>
     </section>
 
-    <script>
-        function irParaHome() {
-        const tipo = localStorage.getItem('tipoUsuario');
-        if (tipo === 'empresa') {
-            window.location.href = '/home_empresa';
-        } else {
-            window.location.href = '/home_cliente';
-        }
-    }
-    </script>
+    <div id="barber-modal" class="modal-overlay">
+        <div class="modal-card">
+            <span class="close-panel" onclick="fecharModal()">✕</span>
 
+            <div id="pane-list">
+                <h2>🏢 Unidades Cadastradas</h2>
+                <div class="barber-list" id="html-lista-barbearias">
+                </div>
+            </div>
+
+            <div id="pane-details" style="display: none;">
+                <button class="btn-back" onclick="voltarParaLista()">⬅ Voltar para a lista</button>
+                <img class="panel-img" id="detalhe-img" src="" alt="Foto da Barbearia">
+                <h2 id="detalhe-nome" style="border: none; margin-bottom: 5px; padding: 0;">Nome</h2>
+                <div class="rating-stars" id="detalhe-nota"></div>
+                <p class="barber-detail-address" id="detalhe-endereco">Endereço</p>
+
+                <div class="playstore-ranking">
+                    <h4 style="margin: 0 0 10px 0; font-size: 14px; color: #28a745;">Métricas de Avaliação</h4>
+                    <div class="ranking-row"><span>5 ★</span><div class="bar-bg"><div id="bar-5" class="bar-fill"></div></div><span id="txt-5">0</span></div>
+                    <div class="ranking-row"><span>4 ★</span><div class="bar-bg"><div id="bar-4" class="bar-fill"></div></div><span id="txt-4">0</span></div>
+                    <div class="ranking-row"><span>3 ★</span><div class="bar-bg"><div id="bar-3" class="bar-fill"></div></div><span id="txt-3">0</span></div>
+                    <div class="ranking-row"><span>2 ★</span><div class="bar-bg"><div id="bar-2" class="bar-fill"></div></div><span id="txt-2">0</span></div>
+                    <div class="ranking-row"><span>1 ★</span><div class="bar-bg"><div id="bar-1" class="bar-fill"></div></div><span id="txt-1">0</span></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const listaBarbearias = [
+            { id: 1, nome: "Cortaí - Bancários", bairro: "Bancários", nota: "5.0", estrelas: "⭐⭐⭐⭐⭐", end: "Rua Rosa Lima dos Santos, Bancários - João Pessoa, PB", foto: "https://images.unsplash.com/photo-1512864084360-7c0c4d0a0845?w=500", votos: {5: 210, 4: 5, 3: 0, 2: 0, 1: 0} },
+            { id: 2, nome: "Cortaí - Varadouro", bairro: "Varadouro", nota: "4.9", estrelas: "⭐⭐⭐⭐⭐", end: "Próximo à Praça Antenor Navarro, Varadouro - João Pessoa, PB", foto: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=500", votos: {5: 140, 4: 22, 3: 4, 2: 1, 1: 0} },
+            { id: 3, nome: "Cortaí - Mangabeira", bairro: "Mangabeira", nota: "4.8", estrelas: "⭐⭐⭐⭐⭐", end: "Av. Josefa Taveira, Mangabeira - João Pessoa, PB", foto: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=500", votos: {5: 185, 4: 20, 3: 6, 2: 1, 1: 1} },
+            { id: 4, nome: "Cortaí - Alto do Mateus", bairro: "Alto do Mateus", nota: "4.7", estrelas: "⭐⭐⭐⭐⭐", end: "Rua Joca Velho, Alto do Mateus - João Pessoa, PB", foto: "https://images.unsplash.com/photo-1593702295094-aea22597af65?w=500", votos: {5: 98, 4: 15, 3: 5, 2: 2, 1: 1} },
+            { id: 5, nome: "Cortaí - Colinas do Sul", bairro: "Colinas do Sul", nota: "4.5", estrelas: "⭐⭐⭐⭐", end: "Av. Pres. Juscelino Kubitschek, Colinas do Sul - João Pessoa, PB", foto: "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=500", votos: {5: 70, 4: 25, 3: 8, 2: 1, 1: 0} }
+        ];
+
+        function abrirListaBarbearias() {
+            const container = document.getElementById('html-lista-barbearias');
+            container.innerHTML = "";
+
+            listaBarbearias.forEach(b => {
+                const item = document.createElement('div');
+                item.className = "barber-item";
+                item.onclick = () => verDetalhesBarbearia(b.id);
+                item.innerHTML = `
+                    <div class="barber-info-main">
+                        <h3>${b.nome}</h3>
+                        <p>📍 ${b.bairro}</p>
+                    </div>
+                    <div class="barber-rating-tag">★ ${b.nota}</div>
+                `;
+                container.appendChild(item);
+            });
+
+            document.getElementById('pane-list').style.display = "block";
+            document.getElementById('pane-details').style.display = "none";
+            document.getElementById('barber-modal').classList.add('active');
+        }
+
+        function verDetalhesBarbearia(id) {
+            const barbearia = listaBarbearias.find(b => b.id === id);
+            if(!barbearia) return;
+
+            document.getElementById('detalhe-img').src = barbearia.foto;
+            document.getElementById('detalhe-nome').innerText = barbearia.nome;
+            document.getElementById('detalhe-nota').innerHTML = `${barbearia.estrelas} <span>(${barbearia.nota})</span>`;
+            document.getElementById('detalhe-endereco').innerText = barbearia.end;
+
+            const v = barbearia.votos;
+            const total = v[5] + v[4] + v[3] + v[2] + v[1];
+            for(let i = 1; i <= 5; i++) {
+                const pct = total > 0 ? Math.round((v[i] / total) * 100) : 0;
+                document.getElementById(`bar-${i}`).style.width = pct + "%";
+                document.getElementById(`txt-${i}`).innerText = `${v[i]} (${pct}%)`;
+            }
+
+            document.getElementById('pane-list').style.display = "none";
+            document.getElementById('pane-details').style.display = "block";
+        }
+
+        function voltarParaLista() {
+            document.getElementById('pane-details').style.display = "none";
+            document.getElementById('pane-list').style.display = "block";
+        }
+
+        function fecharModal() {
+            document.getElementById('barber-modal').classList.remove('active');
+        }
+    </script>
 </body>
 </html>
